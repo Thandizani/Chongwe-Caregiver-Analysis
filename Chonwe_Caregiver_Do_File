@@ -1,0 +1,2577 @@
+
+log using CaregiverLogFile, replace text
+version 13.1
+set linesize 80
+set scheme s2color
+clear all
+macro drop _all
+
+//Husehold demographics variable//
+label var hdm06 "Total number of household members"
+label variable hdm07_0_5_m "Males aged 0-5 years"
+label variable hdm07_6_11_m "Males aged 6-11 years"
+label variable hdm07_12_18_m "Males 12-18 years"
+label var hdm07_19_49_m "Males 19-49 years"
+label variable hdm07_50_m "Males over 50 years"
+label variable hdm07_0_5_f "FmMales aged 0-5 years"
+label variable hdm07_6_11_f "Females aged 6-11 years"
+label variable hdm07_12_18_f "Females 12-18 years"
+label var hdm07_19_49_f "Females 19-49 years"
+label variable hdm07_50_f "Females over 50 years"
+label var sex "Gender of respondent"
+label var age "Age of respondent"
+label define sex 1 "Male" 2 "Female"
+label values sex sex
+
+//Total number by age groups//
+label variable c_boys "Total number of boys"
+label variable c_girls "Total number of girls"
+label variable c_children "Total number of children"
+label variable c_adults "Total number of adults"
+
+
+label var hhr7 "HHR7. What is the highest level of education that the household head or caregiver attained?"
+label var hhr8 "HHR8. What is the marital status of the household head?"
+label var hhr9 "HHR9. Does the household have a child aged 0 to 18 years"
+label var hhr9a "HHR9a. Does the household have ANY child aged 0 to 18 years who has a birth certificate?"
+label var hhr9b "HHR9b. How many children have a birth certificate?"
+label var hhr10 "HHR10. Are all the children in the household aged 6- 18 years currently attending school?"
+label var hhr11 "HHR11. Do they all attend school regularly (by regularly, this means not missing school at least 4 times in a month)"
+label var hhr12"HHR12. Did they all attend school yesterday?"
+label var hd114"HD114. Do you have a child aged  3-6 years only?"
+label var hd115 "HD115. Do they Attendquality pre-primary (for age 3-6 years only)"
+label var hdi08"HDI08. If under 18, is child registered with WV?"
+label var hdi09"HDI09. If under 18, is child an orphan?"
+label var hdi10a"HDI10a.If under 18, is child having difficulty SEEING:"
+label var hdi10b"HDI10b.If under 18, is child having difficulty HEARING:"
+label var hdi10c"HDI10c.If under 18, is child having difficulty WALKING/CLIMBING"
+label var hdi10d"HDI10d.If under 18, is child having difficulty REMEMBERING/CONCETRATING"
+label var hdi10e"HDI10e.If under 18, is child having any of the difficulty SELFCARE:"
+label var hdi10f"HDI10f.If under 18, is child having any of the difficulty COMMUNICATING/BEINGUNDERSTOOD"
+label define yes_no 1 "Yes" 0 "No"
+label define educlevel 1 "Never attended" 2 "Lower primary ( grades 1-4)" 3 "Upper primary ( grades 5-7)" 4 "Lower secondary ( grades 8-9)" 5 "Upper secondary (10-12)" 6 "Tertiary (university/college)" 7 "Other" 8 "Dont know" 9 "Not attending school"
+label value hhr7 educlevel 
+label define status 1 "Single" 2 "Married" 3 "Co-habiting" 4 "Divorced/separated" 5 "Widow/Widower" 6 "Not applicable"
+label values hhr8 status
+label define reg1 1 "Yes" 2 "No" 3 " N/A"
+label value hhr9 reg1
+label value hhr9a reg1
+label value hhr10 hhr11 hhr12 hd114 hd115 hdi08 hdi09 reg1
+label define diff 1 "No Difficulty" 2 "Yes – some difficulty" 3 "Yes – a lot of difficulty" 4 "Yes – cannot do at all"
+label value hdi10a hdi10b hdi10c hdi10d  hdi10e hdi10f diff
+//ER&R//
+*Labeling variables on ER&R*
+label var mz1 "Sponsorship"
+label var mz2 "PD Hearth"
+label var mz3 "Reading clubs"
+label var mz4 "savings group"
+label var mz5 "Celebrating Families"
+label var mz6 "WASH activities"
+label var mz7 "Ending child marriage"
+label var mz8 "Never participated in the activities"
+label value mz1 mz2 mz3 mz4 mz5 mz6 mz7 mz8 yes_no
+
+label var seed001 "Which of the following best describe your land ownership status?"
+label var seedd002 "Other, specify"
+label var seed002 "EL&R2. What is the total area of land that you own"
+label var seed003 "EL&R3. Please specify the unit of measurement"
+label var seed003_other "Other units, specify"
+label var seed004 "EL&R4. What is the main agricultural activity that you engage in?"
+label var seed004_other "Other, specify"
+label var seed005 "EL&R5. How long have you been farming?"
+label var seed005_s "Select unit"
+
+label define land_own 1 "I own and cultivate land" 2 "I own but don’t cultivate the land" 3 "Don't own" 4 "Don't cultivate" 5 "I rent the land I cultivate from someone else" 6 "I rent out the land I own to someone else" 7 "Other (specify" 
+label values seed001 land_own
+label define tot_are 1 "Hectares" 2 "Acres" 3 "Limas" 4 "Other"
+label values seed002 tot_are
+label define agr_act 1 "Livestock farming" 2 "Vegetable farming/ gardening" 3 "Crop farming" 4 "Others ( Specify) i.e., fish farming, forestry)" 5 "Not Applicable"
+label values seed004 agr_act
+label define farming 1 "Years" 2 "Months"
+label values seed005_s farming
+//PPI//
+label variable hppo1 " In which province does this household live?"
+label define ppi_2  1 "Central" 2 "Eastern" 3 "North Western" 4 "Northern" 5 "Lusaka" 6 "Southern" 7 "Luapula"
+label values hppo1 ppi_2
+label variable hppo2 "HPPO2.How many members does this household have?"
+label define members 1 "More than 6" 2 "5 or 6" 3 "4 or less" 5 "None"
+label values hppo2 members
+label variable hppo3 "HPP03. Are all household members ages 6 to 12 currently attending school?"
+label define ppi_3 1 "At least one child between 6 and 12 is not attending school" 2 "Everyone aged between 6 and 12 is attending school" 3 "No one aged between 6 and 12"
+label values hppo3 ppi_3
+label variable hppo4 "HPP04.  Is your house connected to electricity?"
+label variable hppo5 "HPP05. Does this household own a Television?"
+label variable hppo6 "HPP06. Does this household own a Mbaula/Brazier?"
+label variable hppo7 "HPP07. Does this household own a Gas or Electric stove?"
+label variable hppo8 "HPP08. Does this household own an Iron?"
+label define ppi_8  1 "No" 2 "electric" 3 "non-electric"
+label values hppo8 ppi_8
+label variable hppo9 "HPP09. Does this household own a Lounge Suite/Sofa?"
+label variable hppo10 "HPP10. Did this household purchase/consume/receive milk (fresh), milk (powdered, excl. baby milk), cheese, or other dairy products during the last 2 weeks?"
+label values hppo4 hppo5 hppo6 hppo7 hppo9 hppo10 yes_no
+
+//Household Economy//
+
+label var hhe01 "HHE01.In the past three months did your household sell any assets?"
+label var hhe021 "Livestock"
+label var hhe022 "Productive"
+label var hhe023 "Transport"
+label var hhe024 "Household"
+label var hhe025 "Furniture"
+label var hhe03 "HHE03.What was the main reason for selling assets?"
+label define yes_no_dontk 1 "Yes" 2 "No" 3 "Dont know"
+label values hhe01 yes_no_dontk
+label define m_reason 1 "No longer needed" 2 "Upgrade – to purchase a new asset" 3 "Pay daily expenses" 4 "Buy food for household" 5 "Pay medical expense" 6 "Pay debt" 7 "Pay for social event" 8 "Pay funeral" 9 "Pay school" 10 "Other (specify)"
+label values hhe03 m_reason
+label values hhe021 hhe022 hhe023 hhe024 hhe025 yes_no
+
+
+
+//Economic Development//
+       
+
+label var eed01 "EED01.Is there one or more household members earning a regular income to meet the needs of the household?"
+label var eed02 "EED02.How many members aged less than 13 years earn a regular income?"
+label var eed03 "EED03.How many members aged 13-24  years earn a regular income?"
+label var eed04 "EED04.How many members aged greater than 24 years earn a regular income?"
+label var eed05 "EED05.What is the main source of that regular income?"
+label var other_regular "Other, specify"
+label var eed06 "EED06.Does the household have an alternative source of income to rely on, should the main source of income be lost?"
+label var eed07 "EED07. Were you trained in any economic development activity?"
+label values eed01 eed06 eed07 yes_no_dontk
+label define source 1 "Sale / exchange of own produce (farm - Subsistence farming, crop sales, livestock sales)" 2 "Self-employed/ Small business (skilled trade eg carpentry/ retail shop/ weaving/ pottery)" 3 "Employment (wage or formal)" 4 "Petty trade" 5 "Casual labour" 6 "Remittances" 7 "Other, specify"
+label values eed05 source
+
+//Basic Needs//
+label variable hbn01 "Two sets of clothes"
+label variable hbn02 "A pair of shoes"
+label variable hbn03 "A blanket for sleeping"
+label variable hbn04 "HBN04.In past year, were you able to provide all the children in your household (5-18 years) protection from mosquitoes while they sleep – such as mosquito bed nets,  repellent coils, screens etc?"
+label values hbn01 hbn02 hbn03 hbn04 yes_no_dontk
+
+//EL&R71. Savings/ Financial Inclusions//
+label variable hhe04 "HHE04.In the past three months, did you or any member of your household borrow money?"
+    
+label var hhe051 "Buy food"
+label var hhe052 "Pay for health care or medical services"
+label var hhe053 "Pay for funeral"
+label var hhe054 "Pay for social event"
+label var hhe055 "To buy agricultural input"
+label var hhe056 "To buy other productive asset"
+label var hhe057 "To pay for education"
+label var hhe058 "To do small business"
+label var hhe059 "To buy transport asset"
+label var hhe0510 "To buy household asset"
+label var hhe0511 "To buy furniture asset"
+label var hhe0512 "Pay off another loan"
+label var hhe0513 "Other  (specify)"
+
+label var other_borrow "Other specify"
+
+label var hhe061 "Cash transfer (e.g. pensions, disability grant, child grant)"
+label var hhe062 "Assistance for school fees and other monetary levies"
+label var hhe063 "Material support for education (e.g. uniforms, school books etc)"
+label var hhe064 "Income generation support in cash or kind e.g. agricultural inputs"
+label var hhe065 "Food assistance"
+label var hhe066 "Material or financial support for shelter"
+label var hhe067 "Other (specify)"
+
+
+label var hhe06a "other specify"
+label define received 1 "Cash transfer (e.g. pensions, disability grant, child grant)" 2 "Assistance for school fees and other monetary levies" 3 "Material support for education (e.g. uniforms, school books etc)" 4 "Income generation support in cash or kind e.g. agricultural inputs" 4 "Food assistance" 5 "Material or financial support for shelter" 6 "Other (specify)"
+
+
+
+label var ecb011 "Savings Group/Solidarity group"
+label var ecb012 "Micro credit agency or organisation"
+label var ecb013 "Bank or credit union"
+label var ecb014 "Money lender (individual)"
+label var ecb015 "I don’t need to borrow money"
+label var ecb016 "I don’t want to borrow money"
+label var ecb017 "Other (specify)"
+
+label var ecb02 "ECB02.Are you able to access the credit you need – borrowing money when you need in the amount you need it?"
+label define credit 1 "All of the time" 2 "Most of the time" 3 "Some of the time" 4 "None of the time" 5 "Don’t know"
+label values ecb02 credit
+label var ecb03 "ECB03.Do you, or any member of your household, have a formal means of saving money in cash form? For example, an account with a bank or credit union?"
+
+label var sfi11 "Friends and family"
+label var sfi12 "Savings group"
+label var sfi13 "Bank"
+label var sfi14 "Microfinance institution"
+label var sfi15 "Credit union"
+
+
+label var sfi31 "From relatives and friends"
+label var sfi32 "Drawing on my savings"
+label var sfi33 "Selling assets such as livestock, furniture etc."
+label var sfi34 "I cannot get any money from anywhere"
+label var sfi35 "Other (specify)"
+label var sfi4 "other"
+
+label var sfi5 "SFI5. Do you personally have a bank account that is registered in your name?"
+
+label var not "Type of Bank Account"
+label define bank 1 "Bank" 2 "Mobile Money"
+label values not bank
+
+label var sfi7 "SFI7.What is the main reason you do not have a bank account?"
+label define bank_reas 1 "I do not know what it is" 2 "I do not have money" 3 "I do not have enough money to make transactions" 4 "I do not know how to open one" 5 "There are no banks close to where I live" 6 "I never thought about using a bank" 8 "I do not need one, I do not make any transactions" 9 "Registration fee is too high" 10 "Fees for using a bank account are too high" 11 "Banks do not offer the services I need" 12 "Others (specify)"
+label values sfi7 bank_reas
+
+label var var143 "SFI11. When was the last time you made a deposit or withdrawal using a bank account or used a bank account for any other financial activity?"
+label var var144 "SFI14. When was the last time you used your mobile money account for any transactions?"
+label define acc_dep 1 "Today" 2 "Yesterday" 3 "Past 7 days" 4 "Past 30 days" 5 "Past 90 days" 6 "More than 90 days ago" 7 "Never" 8 "Don’t know"
+label values sfi11 sfi14 acc_dep
+
+label var sfi91 "Village Savings and Lending Group"
+label var sfi92 "Money lenders"
+label var sfi93 "Rotation Savings and Lending Groups (Cilimba)"
+label var sfi94 "Microfinance Institutions such as Vision Fund"
+label var sfi95 "Family and friends"
+label var sfi96 "Other"
+
+label var sfi10 "SFI10.When was the time you used these services or any financial activities?"
+
+
+label var sfi121 "Today"
+label var sfi122 "Yesterday"
+label var sfi123 "Past 7 days"
+label var sfi124 "Past 30 days"
+label var sfi125 "Past 90 days"
+label var sfi126 "More than 90 days ago"
+label var sfi127 "Never"
+label var sfi128 "Don’t know"
+
+label var sfi12 "SFI12. When was the last time you used these services or service providers for any financial activities?"
+
+
+label var var161 "SFI15. Approximately, how much money do you earn/ make in a year from all the activities you engage in?"
+label define money 1 "Less than K1,000" 2 "K1,000 – K5,000" 3 "K5,000 – K10,000" 4 "K10,000 – K15,000" 5 "K15,000 – K20, 000" 6 "K20, 000 and above" 7 "Don’t know"
+label values var161 money
+
+label var var162 "SFI16.If you compare how much you are earning now and five years ago would you say your earnings have….."
+label define earnings 1 "Increased" 2 "Remained the same" 3 "Decreased"
+label values var162 earnings
+
+label var sfi17 "SFI17.Approximately what percentage of your income is saved?"
+label define percent 1 "0" 2 "Less than 10%" 3 "11-30%" 4 "31-50%" 5 "More than 50%"
+label values sfi17 percent
+label var sfi18 "SFI18. If yes, where do you save your money?"
+label define save_money 1 "Bank/ Credit Union" 2 "Inside the house" 3 "Savings Group" 4 "With family members" 5 "Microfinance institution" 6 "No savings" 7 "Other (specify)"
+label values sfi18 save_money
+
+label var sfi19 "SFI19.What do you believe is the main barrier to building up a savings?"
+label define barrier 1 "No access to bank/credit union account" 2 "Cost of living in is too expensive" 3 "Family/Wants/ pressure" 4 "No experience,not sure how best to save money" 5 "Other, please specify"
+label values sfi19 barrier
+
+
+label var sfi21 "SFI21. Do you have any outstanding debts?"
+label var sfi22 "SFI22. What is the main source of this debt?"
+label values sfi22 save_money
+
+label var sfi24 "SFI24. What is the main reason for this debt?"
+label define debt 1 "Daily expenses (food, housing, transport)" 2 "Marriage/cultural functions" 3 "Medical Fees" 4 "School Fees" 5 "Entertainment (Sport, music, etc)" 6 "Alcohol, Cigarettes, etc" 7 "Agricultural inputs/ business related" 8 "Other, please specify"
+label values sfi24 debt
+
+label var sfi26 "SFI26. Are there barriers preventing you from starting your own small business?"
+label var sfi27 "SFI27. What do you believe are the primary barriers preventing you from starting your own small business?"
+label define bar_prev 1 "No money or access to loans/credit" 2 "Not sure what type of business to start" 3 "Not motivated to manage a business" 4 "No experience, not sure how to manage a business" 5 "Other, please specify:" 
+label values sfi27 bar_prev
+
+label var sfi29 "SFI29. Are there options to access training on small business development in the area where you live?"
+label var sfi30 "SFI30. If yes, have you participated in any courses before?"
+label var var178 "SFI31. If YES, who provided the training?"
+label define training 1 "World Vision" 2 "Other NGO" 3 "Government" 4 "Other (specify)"
+label values var178 training
+
+label var var180 "SFI33. If training is available and you have not attended, why haven’t you participated in a training yet?"
+label define attended 1 "No money" 2 "No time" 3 "No interest" 4 "No friends to join in the training course" 5 "Not helpful" 6 "Not available in my area" 7 "Other, please specify:"
+label values var180 attended
+
+//Food Supply//
+label var ffs021 "January"
+label var ffs022 "February"
+label var ffs023 "March"
+label var ffs024 "April"
+label var ffs025 "May"
+label var ffs026 "June"
+label var ffs027 "July"
+label var ffs028 "August"
+label var ffs029 "September"
+label var ffs0210 "October"
+label var ffs0211 "November"
+label var ffs0212 "December"
+
+
+//Meal Frequency//
+label var fmf01 "FMF01.How many meals (including porridge or bread) did adults eat yesterday in your household?"
+label var fmf02 "FMF02. How many meals (including porridge or bread) did the children eat yesterday in your household?"
+
+label var c01 "C01.In the last 12 months, did you or your household suffer a shock? Such as the loss of a main income, crop failure, sickness of a breadwinner or unaffordable costs that had to be paid out?"
+label var c02 "C02. What did you do to overcome and manage the situation?"
+label var c03 "C03. Think back to how your living situation was before this shock. And think how it is now. Is your living situation now, the same as it was before the shock? Is it better in some ways? Or is it worse?"
+label define situation 1 "better than before" 2 "same as before" 3 "worse than before" 4 "don’t know"
+label values c03 situation
+
+
+//Household Diet Diversity//
+label var fdd01 "FDD01. a) Any ( starch food e.g. nshima), bread, rice, noodles, biscuits or any other foods made from millet, sorghum, maize, rice, wheat or (other locally available grain)?"
+label var fdd02 "FDD02. b) Any potatoes, yams, manioc, cassava or any other foods made from roots or tubers?"
+label var fdd03 "FDD03. c) Any vegetables?"
+label var fdd04 "FDD04. d) Any fruits?"
+label var fdd05 "FDD05. e) Any beef, pork, lamb goat, rabbit, wild game, chicken, duck or other birds, liver, kidney, hear or other organ meats?"
+label var fdd06 "FDD06. f) Any eggs?"
+label var fdd07 "FDD07. g) Any fresh or dried fish or shellfish?"
+label var fdd08 "FDD08.h) Any food made from beans, peas, lentils or nuts?"
+label var fdd09 "FDD09. i) Any cheese, yogurt, milk or other milk product?"
+label var fdd10 "FDD10. j) Any foods made with oil, fat or butter?"
+label var fdd11 "FDD11. k) Any sugar or honey?"
+label var fdd12 "FDD12. l) Any other foods such as coffee or tea?"
+
+//Food Insecurity Experience Scale (FIES)//
+label var fies1 "FIES1. You were worried you would not have enough food to eat?"
+label var fies2 "FIES2.You ate only a few kinds of foods?"
+label var fies3 "FIES3. You were unable to eat healthy and nutritious food?"
+label var fies4 "FIES4. You ate less than you thought you should?"
+label var fies5 "FIES5. You had to skip a meal?"
+label var fies6 "FIES6. Your household ran out of food?"
+label var fies7 "FIES7. You were hungry but did not eat?"
+label var fies8 "FIES8. You went without eating for a whole day?"
+label define ynd 1 "Yes" 0 "No" 88 "Dont know"
+
+//Natural Environment//
+label var gne01 "GNE01. Is the soil in your fields or garden kept covered all year to improve soil quality?"
+
+label var gne021 "crop residues, other plant or tree matter"
+label var gne022 "mulches"
+label var gne023 "cover crops (examples: beans, legumes, clover, cowpeas)"
+label var gne024 "other"
+
+//Sustainable Practices//
+label var note111 "Farmer Managed Natural Regeneration [FMNR]"
+label var note112 "Improved seeds"
+label var note113 "Improved composting system"
+label var note114 "Pot holling"
+label var note115 "Refraining from burning crop residues/zero burning"
+label var note116 "Livestock vaccination"
+label var note117 "Mastitis monitoring (dairy)"
+label var note118 "Supplementary feeding (livestock)"
+label var note119 "Improved livestock breeds"
+label var note1110 "Other"
+
+//Women Ownership and control//
+label variable ewc01 "Q1: Who usually decides how much of the staple crops grown by your household will be kept for consumption in the household and how much will be sold?"
+label variable ewc02 "Q2: Who usually decides how much of the vegetables grown by your household will be kept for consumption in the household and how much will be sold?"
+label variable ewc03 "Q3: Who usually decides how to spend the income that you bring into the household?"
+label variable ewc04 "Q4: Who usually decides how to spend the income that your partner brings into the household?"
+label variable ewc05 "Q5: Who usually decides about making smaller purchases, such as food and other less expensive needs?"
+label variable ewc06 "Q6: Who usually decides about making more expensive purchases, such as new household equipment/items?"
+label variable ewc07 "Q7: Who usually decides on which family members you will visit and when?"
+label variable ewc08 "Q8: Who usually decides whether your child will be taken for health care to a health facility when s/he is sick?"
+label variable ewc09 "Q9: Who usually decides whether you or your partner will use any types of contraception, such as condoms or pills?"
+label variable ewc10 "Q10: Who decides how many children you will have?"
+label define female_spo 1 "Respondent herself" 2 "Husband/partner" 3 "Respondent and husband/ partner jointly" 4 "Another Household member" 5 "Respondent and another household member" 6 "Someone outside the household" 7 "Household not involved in this activity" 88 "Dont know"
+label values ewc01 ewc02 ewc03 ewc04 ewc05 ewc06  ewc07 ewc08 ewc09 ewc10 female_spo 
+//Analysis EWC//
+
+//Generating variable on decision making
+gen dec1= ewc01 if ewc01!=9
+gen dec2= ewc02 if ewc02!=9
+gen dec3= ewc03 if ewc03!=9
+gen dec4= ewc04 if ewc04!=9
+gen dec5= ewc05 if ewc05!=9
+gen dec6= ewc06 if ewc06!=9
+gen dec7= ewc07 if ewc07!=9
+gen dec8= ewc08 if ewc08!=9
+gen dec9= ewc09 if ewc09!=9
+gen dec10= ewc10 if ewc10!=9
+
+
+//Recoding the variableto 1 positive and 0 negative response and excluding households not involved in the activity
+replace dec1=1 if dec1==3 | dec1==4 | dec1==5 | dec1==7
+replace dec1=0 if dec1>1 & dec1<.
+replace dec2=1 if dec2==3 | dec2==4 | dec2==5 | dec2==7
+replace dec2=0 if dec2>1 & dec2<.
+replace dec3=1 if dec3==3 | dec3==4 | dec3==5 | dec3==7
+replace dec3=0 if dec3>1 & dec3<.
+replace dec4=1 if dec4==3 | dec4==4 | dec4==5 | dec4==7
+replace dec4=0 if dec4>1 & dec4<.
+replace dec5=1 if dec5==3 | dec5==4 | dec5==5 | dec5==7
+replace dec5=0 if dec5>1 & dec5<.
+replace dec6=1 if dec6==3 | dec6==4 | dec6==5 | dec6==7
+replace dec6=0 if dec6>1 & dec6<.
+replace dec7=1 if dec7==3 | dec7==4 | dec7==5 | dec7==7
+replace dec7=0 if dec7>1 & dec7<.
+replace dec8=1 if dec8==3 | dec8==4 | dec8==5 | dec8==7
+replace dec8=0 if dec8>1 & dec8<.
+replace dec9=1 if dec9==3 | dec9==4 | dec9==5 | dec9==7
+replace dec9=0 if dec9>1 & dec9<.
+replace dec10=1 if dec10==3 | dec10==4 | dec10==5 | dec10==7
+replace dec10=0 if dec10>1 & dec10<.
+//Generating the decision making variable by summing up and dividing by 11 the number of question
+gen deci_mak= (dec10+ dec9+ dec8+ dec7+ dec6+ dec5+ dec4+ dec3+ dec2+ dec1)/11 if gender==2
+replace deci_mak=1 if deci_mak>0.66 & deci_mak<.
+replace deci_mak=0 if deci_mak<0.67
+svy:tab  deci_mak
+
+label values sfi12 sfi10 acc_dep
+
+
+//INTEGRATED WATER, SANITATION AND HYGIENE (iWASH)//
+label var bws01 "BWS01.  What is the main source of drinking water used by members of your household?"
+label define main_sou 1 "Piped into dwelling" 2 "Piped into yard/ plot" 3 "Piped into neighborhood" 4 "Public tap/ standpipe" 5 "Borehole ((with handpump/pump )" 6 "Protected well" 7 "Unprotected well" 8 "Protected spring" 9 "Unprotected spring" 10 "Rainwater" 11 "Water kiosk" 12 "Surface water (river, dam, pond, stream)" 13 "Bottled water" 14 "Other (specify)"
+label values bws01 main_sou
+
+label var bws01b "BWS01b. Where is that water source located?"
+label var bws02 "BWS02. Is water Available?"
+label var bws03 "BWS03. How long does it take for members of your household to go there, get water, and come back?"
+label var bws03_time "BWS03. How long does it take for members of your household to go there, get water, and come back?"
+label var wash109 "WASH11. How many 20 liters do you collect and use per day?"
+label var bws04 "BWS04. Do you or any other member of this household do anything to the water to make it safer to drink?"
+
+label define wat_loc 1 "In own dwelling" 2 "In own yard / plot" 3 "Elsewhere"
+label values bws01b wat_loc
+
+label define wat_ava 1 "Yes, water is always available" 2 "No, water is available most of the time" 3 "No, water is available some of the time" 4 "No, water is rarely available" 5 "Don’t know"
+label values bws02 wat_ava
+
+label define how_long 1 "Members do not collect" 2 "Minutes" 3 "Hours" 4 "Don’t know"
+label values bws03 how_long
+
+
+label var ws051 "Boil"
+label var ws052 "Add bleach/ chlorine"
+label var ws053 "Strain through cloth"
+label var ws054 "Use water filter (ceramic, sand, composite)"
+label var ws055 "Solar disinfection"
+label var ws056 "Let it stand and settle"
+label var ws057 "Other (specify)"
+label var ws058 "Don’t know"
+
+label var bws06 "BWS06.Do you store your drinking water?"
+
+label var bws07 "BWS07.May I see the main container(s) where you store it?"
+label define container 1 "Yes, permission granted" 2 "No, permission not granted"
+label values bws07 container
+
+label var bws081 "Narrow mouth (<10 cm)"
+label var bws082 "Spigot / Tap"
+label var bws083 "Lid or fitted cover"
+label var bws084 "Covered filtration reservoir with tap"
+
+label var bws091 "Water poured directly from container"
+label var bws092 "Dispensed through a spigot or spout"
+label var bws093 "Removed with jar, bowl, bucket, or cup"
+label var bws094 "Removed with dipper or ladle"
+label var bws095 "Removed with hands"
+label var bws096 "Water not stored in container"
+label var bws0977 "Other (please specify)"
+
+label var bws10 "BWS10.Is the storage container beyond the reach of animals (1 meter or more from the ground)?"
+label var bws11 "BWS11.[Observe] Is the storage container clean (visibly free of dirt, debris, garbage, fecal matter, etc.)?"
+label var bws12 "BWS12. Does your household provide support to the water system"
+
+label var bws13 "BWS13.How does your household contribute support to the water system?"
+label define contri 1 "Money" 2 "Goods" 3 "Labour" 4 "Other"
+label values bws13 contri
+
+label var bws14 "BWS14.When does your household contribute to the water system?"
+label define wat_sys 1 "On a regular time-interval" 2 "When there is a problem" 3 "When able to" 4 "When making upgrades" 5 "Other"
+label values bws14 wat_sys
+
+label var bws15 "BWS15. What kind of toilet facility do members of your household usually use?"
+label define facility 11 "Flush To Piped Sewer System" 12 "Flush To Septic Tank" 13 "Flush To Pit Latrine" 14 "Flush To Open Drain" 18 "Flush To Don’t know Where" 21 "Ventilated Improved Pit Latrine" 22 "Pit Latrine With Slab" 23 "Pit Latrine Without Slab /Open Pit" 31 "Composting Toilet" 41 "Bucket" 51 "Hanging Toilet /Hanging Latrine" 95 "No Facility / Bush / Field" 96 "Other (Specify)"
+label values bws15 facility
+
+label var bws18 "BWS18 Do you share this facility with others who are not members of this household?"
+
+label var bwh21 "BWH21. Can you please show me where members of your household most often wash their hands?"
+label define wash_hand 1 "Fixed facility observed - Sink/tap in the dwelling or yard" 2 "Mobile object observed - bucket/jug/kettle" 3 "Tippy-tap" 4 "No hand-washing place" 5 "No permission to see" 6 "Other reason (specify)"
+label values bwh21 wash_hand
+
+label var bwh22 "BWH22.Observe availability of water at the place for hand-washing."
+label define ava_wat 1 "Water is available" 2 "Water is not available"
+label values bwh22 ava_wat
+label var bwh23 "BWH23.Observe availability of soap or detergent at the place for hand-washing. "
+label define ava_soap 1 "Soap or detergent available" 2 "Soap or detergent not available"
+label values bwh23 ava_soap
+
+label var bwh241 "Never"
+label var bwh242 "After using a sanitation facility (defecation)"
+label var bwh243 "After cleaning a child’s bottom"
+label var bwh244 "Before handling food or preparing food,"
+label var bwh245 "Before feeding a child"
+label var bwh246 "Before eating"
+label var bwh247 "After handling livestock"
+label var bwh248 "Other"
+
+
+label var ws45 "WS45_How do you dispose of stools/diapers of babies."
+label define stool 1 "Throwing in a pit toilet" 2 "Burying in the yard" 3 "Burning" 4 "Throw outside the yard" 5 "Left on the ground" 6 "Non-applicable ( there is no child here)"
+label values ws45 stool
+
+
+//ZREAD//
+label var dm05 "CEI14. Over the past week, has anyone in your home read a book?"
+label var dm06 "CEI15. Over the past week, has a family member helped children with their homework?"
+label var dm07 "CEI16. Over the past week, has a family member read to children?"
+label var dm08 "CEI17. Over the past week, has a family member told children  stories?"
+label var dm10 "CEI19. In the last 12 months, did you attend any school parent meeting?"
+
+label var dm111 "Deployment of more trained teachers"
+label var dm112 "Infrastructural development"
+label var dm113 "Pupil Retention"
+label var dm114 "Teacher Retention"
+label var dm115 "PTA management"
+label var dm116 "Other"
+label var dm1188 "Don’t know or doesn’t remember"
+
+label var dm12 "CEI22. How satisfied are you with the school(s) your children attend (such as teachers, facilities, school results, management, food etc)?"
+label define satis_sch 1 "very satisfied" 2 "somewhat satisfied" 3 "not satisfied" 4 "not sure"
+label values dm12 satis_sch
+
+label var dm13 "CE123. Is there a community reading camp in your area?"
+label var dm14 "CE124.  How many of the children in your household attend community reading camps?"
+label var dm15 "CE125.  In the last 12 months, did you attend any Parents Reading Awareness Workshops (RAWs)"
+label var dm16 "CE126.  How many Parents Reading Awareness Workshops (RAWs) have you attended?" 
+label var dm17 "CE127.  How helpful or useful are lessons from the RWAs to you in helping and supporting any of your children's learning/education process?"
+label var dm18 "CE128. Have you attended any training on 'creation of local reading materials'?"
+label var dm19 "CE129. In the last 12 months, how many 'local reading materials have you created?"
+label var dm20 "CE130. In the last 12 months, did you attend any other education-based sensitisation meeting?"
+label define helpfull 1 "very useful/helpful" 2 "somewhat useful/helpful" 3 "less helpful/useful" 4 "have not practiced much with my children" 5 "have not practiced them yet with my children"
+label values dm17 helpful
+label var dm21 "CE131. How helpful has been the information you gained from the sensitisation meetings?"
+label define info 1 "Very useful" 2 "useful" 3 "less useful" 4 "have not applied it yet"
+label values dm21 info
+
+//RMNCAHN//
+label var wds00a "Is there a child in the household aged 0-23months? Or Household has a pregnant woman?"
+
+//Danger signs//
+la var wds011 "Vaginal bleeding"
+la var wds012 "Fast/Dificult breathing"
+la var wds013 "Fever"
+la var wds014 "Severe abdominal pain"
+la var wds015 "Headache / blurred vision"
+la var wds016 "Convulsions / fits"
+la var wds017 "Foul smelling discharge / fluid from vagina"
+la var wds018 "Baby stops moving"
+la var wds019 "Leaking brownish / greenish fluid from the vagina"
+la var wds0110 "N/A"
+la var wds0111 "Other"
+
+la var wds021 "Heavy bleeding"
+la var wds022 "Loss of consciousness"
+la var wds023 "Placenta not delivered within 30 minutes of delivery"
+la var wds024 " Fever with or without chills"
+la var wds025 "Foul smelling discharge"
+la var wds026 " Convulsions / rigidity"
+la var wds027 "Headache, visual disturbances"
+la var wds028 "No urine output in first 8 hours"
+la var wds029 "Severe abdominal pain"
+la var wds0210 "Other"
+
+la var true1 "Convulsions / fits (rigid, stiff)"
+la var true2 "Fever / sweating"
+la var true3 "Baby unable to feed, poor suckling or feeding"
+la var true4 "Fast / difficult breathing"
+la var true5 "Baby feels cold"
+la var true6 "Baby is born too small / born too early"
+la var true7 "Yellow palms / soles of feet / eyes"
+la var true8 "Swollen abdomen"
+la var true9 "Unconscious"
+la var true10 "Pus or redness of the umbilical stump, eyes or skin"
+la var true11 "Only moves when stimulated, doesn't move even when stimulated"
+la var true12 "No stool after 1 day following birth"
+la var true13 "No urine after 2 days following birth"
+la var true14 "Other"
+
+
+la var wpc01 "WPC01. Did you see anyone for antenatal care during your pregnancy with (name)?"
+
+la var wpc021 "Doctor"
+la var wpc022 "Nurse"
+la var wpc023 "Midwife"
+la var wpc024 "Clinical officer"
+la var wpc025 "EHT"
+la var wpc026 "CDE"
+la var wpc027 "Don’t know/ no response"
+la var wpc028 "Other (specify)"
+
+la var wpc03 "WPC03. How many times did you see him/ her?"
+
+//HIV//
+
+la var wpv01 "WPV01:During any of the antenatal visits for your pregnancy with (name), were you given any information about HIV or the AIDS virus?"
+la var wpv02 "WPV02.I don't want to know the results, but were you tested for HIV as part of your antenatal care?"
+la var wpv03 "WPV03:I don't want to know the results, but did you get the results of the test?"
+la var wpv04 "WPV04:Regardless of the result, all women who are tested are supposed to receive counselling after getting the result."
+
+la var wbe01 "WBE01: Where did you give birth to (name)?"
+label define give_birth_to 1 "Your home" 2 "Another home" 3 "Government hospital" 4 "Government clinic/ Rural health centre" 5 "Government health post" 6 "Private hospital" 7 "Private clinic" 8 "Private maternity home" 9 "Other:"
+lab values wbe01 give_birth_to
+
+la var wbe021 "Doctor"
+la var wbe022 "Nurse/ Midwife"
+la var wbe023 "Auxiliary midwife"
+la var wbe024 "Clinical Officer"
+la var wbe025 "Traditional birth attendant"
+la var wbe026 "Community health worker"
+la var wbe027 "Relative/ Friend"
+la var wbe028 "No one"
+la var wbe029 "Don’t know/No response"
+la var wbe0210 "Other" 
+
+//Postnatal Care//
+la var wpn01 "WPN01. After you gave birth to (name), did anyone check on you or your baby's health during that first week?"
+la def check_on 1 "Doctor" 2 "Nurse/ Midwife" 3 "Clinical officer" 4 "Traditional Birth Attendant" 5 "Community health worker" 6 "Other"
+label values wpn01 check_on
+
+la var wpn02 "WPN02. How long after that delivery did the first check take place?"
+la def long_after 1 "0-12 hours" 2 "13-24 hours" 3 "25-48 hours" 4 "More than 48 hours" 5 "No visit"
+la values wpn02 long_after 
+
+la var wpn03 "WPN03. Who checked on your health at that time?" 
+la def checked_on 1 "Doctor" 2 "Nurse/ Midwife" 3 "Clinical officer" 4 "Traditional Birth Attendant" 5 "Community health worker" 6 "Other"
+la values wpn03 checked_on
+
+la var wpn04 "WPN04. How long after that delivery did the second check take place?"
+la values wpn04 long_after
+la var wpn05 "WPN05. Who checked on your health at that time?" 
+label def check_health 1 "Doctor" 2 "Nurse/ Midwife" 3 "Auxiliary Midwife" 4 "Traditional Birth Attendant" 5 "Community health worker" 6 "Other"
+la values wpn05 check_health
+
+lab var wpn06 "WPN06. Did they also check the baby during this second visit?"
+
+la var wic01 "WIC01. Was (name) dried (wiped) immediately after birth before the placenta was delivered?"
+la var wic02 "WIC02. Was (name) wrapped in a warm cloth or blanket immediately after birth before the placenta was delivered?"
+
+lab var wic031 "Child was held to mother’s torso"
+lab var wic032 "Child’s head was covered"
+lab var wic033 "Nothing was done"
+lab var wic034 "Other"
+
+la var wic041 "Cord was cut with something sharp and clean"
+la var wic042 "Cord was kept dry"
+la var wic043 "Cord was kept clean"
+la var wic044 "Nothing that respondent can recall"
+la var wic045 "Nothing was done"
+la var wic046 "Other"
+
+la var hours "Hours"
+la var days "Days"
+
+la var wic08 "WIC08. In the first three days after delivery, was (NAME) given anything to drink other than breast milk?"
+
+la var wic091 "Milk (other than breast milk)"
+la var wic092 "Plain water"
+la var wic093 "Sugar or glucose water"
+la var wic094 "Gripe water"
+la var wic095 "Sugar-salt-water solution"
+la var wic096 "Fruit juice"
+la var wic097 "Infant formula"
+la var wic098 "Tea/infusions"
+la var wic099 "Coffee"
+la var wic0910 "Honey"
+la var wic0911 "Other" 
+
+label var ic00a "Is there a child in the household aged 0-5 months?"
+//Nutrition and breastfeeding//
+
+la var zbf01 "ZBF01.Has (NAME) ever been breastfed?"
+la var zbf02 "ZBF02. Is (NAME) still being breastfed?"
+
+
+la var zbf03 "ZBF03Did (NAME) drink plain water yesterday, during the day or night?"
+la var zbf04 "ZBF04.Did (NAME) drink infant formula yesterday, during the day or the night?"
+la var zbf05 "ZBF05.How many times did (NAME) drink infant formula?"
+la var zbf06 "ZBF06.Did (NAME) drink milk, such as tinned, powdered or fresh animal milk yesterday, during the day or night?"
+la var zbf07 "ZBF07.How many times did (NAME) drink milk, such as tinned, powdered or fresh animal milk?"
+la var zbf08 "ZBF08.Did (NAME) drink juice or juice drinks yesterday, during the day or night?"
+
+la var zbf09 "ZBF09. Did (NAME) drink soup yesterday, during the day or night?"
+la var zbf10 "ZBF10.Did (NAME) drink or eat vitamin or mineral supplements yesterday, during the day or night?"
+la var zbf11 "ZBF11.Did (NAME) drink ORS (oral rehydration solution) yesterday, during the day or night?"
+la var zbf12 "ZBF12.Did (NAME) drink any other liquids yesterday, during the day or night?"
+la var zbf13 "ZBF13.Did (NAME) drink or eat yogurt yesterday, during the day or night?"
+la var zbf14 "ZBF14.How many times did (NAME) drink or eat yogurt?"
+la var zbf15 "ZBF15. Did (NAME) eat thin porridge yesterday, during the day or night?"
+la var zbf15 "ZBF16. Did (NAME) eat solid or semi-solid (soft, mushy) food yesterday, during the day or night?"
+la var zbf17 "ZBF17. How many times did (NAME) eat solid or semi-solid (soft, mushy) food?"
+la var zbf18 "ZBF18.Yesterday, during the day or night, did (NAME) drink anything from a bottle with a nipple?"
+
+la var snu01 "SNU01. Did you ever breastfeed (name)?"
+la var snu02 "SNU02.Since yesterday, including during the day and night, did (name) receive breast milk?"
+la var snu03 "SNU03.Is (name) still receiving breast milk?"
+la var snu04 "SNU04.How old was (name) when he or she stopped taking breast milk?Record number of months. If respondent doesn't know, write 888"
+la var snu05 "SNU05.Did (name) eat any solid, semi-solid or soft foods yesterday, during the day or night?"
+la var snu06 "SNU06.How many times did (name) have a meal yesterday, during the day or night?"
+la var snu07 "SNU07.How many times did (name) have a snack yesterday, during the day or night?"
+la var snu08 "SNU08.How many times did (NAME) drink infant formula yesterday, during the day or night?"
+la var snu09 "SNU09. How many times did (NAME) drink milk, such as tinned, powdered or fresh animal milk yesterday during the day or night?Write number of times"
+
+la var snu10 "SNU10.Since this time yesterday (during the day or the night), did (NAME) eat any grains?"
+la var snu11 "SNU11.Was this grain, root or tuber commercially fortified?"
+la var snu12 "SNU12.Since this time yesterday (during the day or night) did (NAME) eat any orange or yellow coloured fruits or vegetables"
+la var snu13 "SNU13. Since this time yesterday (during the day or night) did (NAME) eat any other fruits or vegetables?"
+la var snu14 "SNU14.Since this time yesterday (during the day or night) did (NAME) eat any meats, fish or poultry, including organs"
+la var snu15 "SNU15.Since this time yesterday (during the day or night) did (NAME) eat any Insects (e.g. spiders, grasshoppers, caterpillars)?"
+la var snu16 "SNU16. Since this time yesterday (during the day or night) did (NAME) eat any eggs?"
+la var snu17 "SNU17. Since this time yesterday (during the day or night) did (NAME) eat any legumes or nuts?"
+la var snu18 "SNU18. Since this time yesterday (during the day or night) did (NAME) eat any dairy products for example, milk, yogurt or cheese?"
+la var snu19 "SNU19. Since this time yesterday (during the day or night) did (NAME) eat any [BRAND NAME OF COMMERCIALLY FORTIFIED BABY FOOD, E.G., Cerelac]?"
+
+//Treated nets//
+la var hit01 "HIT01. Did all the children 0-59 months old in the household sleep under a net last night?"
+la var hit02 "HIT02. Are all the nets children sleep under LLIN?"
+la var hit03 "HIT03. Since you got the nets, have you ever soaked or dipped them in liquid to kill or repel mosquitoes?"
+
+la def sleep_under 1 "Yes" 2 "No" 3 "Dont have"
+label values hit01 sleep_under
+la define LLIN 1 "Yes" 2 "No" 3 "Some are LLIN while some are not" 4 "Don’t know"
+la values hit02 LLIN
+
+//This section is for Growth Monitoring & Promotion Sessions//
+
+la var zbf19 "ZBF19. Have you ever taken (NAME) to Growth Monitoring and promotion sessions (ku chipimo)?"
+la var zbf20 "ZBF20.When was the last time you took (NAME) to growth monitoring and promotion sessions?"
+la var zbf21 "ZBF21.Does (name) have a growth card? May I see it?"
+la define last_time_took 1 "Within current month" 2 "Within previous month" 3 "2 months previous" 4 "3 months previous" 5 "4 months previous" 6 "6 months previous" 88 "Don’t Know/No response"
+la values zbf20 last_time_took
+la def growthcard 1 "Child has growth card, interviewer able to review" 2 "Child has growth card, card unavailable during interview (If the growth card is unavailable, section is finished)" 3 "Child has growth card, interviewer was not given permission to see card (If permission was not given to see growth card, section is finished)" 4 "Child does not have growth card (If child does not have growth card, section is finished)"
+la values zbf21 growthcard
+
+
+
+//Illness prevention and treatment//
+label variable zdi01 "ZDI01. In the last two weeks, has (NAME) had diarrhoea?"
+la var zdi02 "ZDI02. I would like to know how much (NAME) was given to drink during the diarrhoea, including breast milk." 
+la var zdi03 "ZDI03. I would like to know how much (NAME) was given to eat during the diarrhoea, was he/she given less than usual to eat,"
+la var zdi04 "ZDI04. During the episode of diarrhoea, was (NAME) given to drink a fluid made from a special packet called"
+la var zdi05 "ZDI05. During the episode of diarrhoea, was (NAME) given to drink a pre-packaged ORS fluid for diarrhoea?"
+la var zdi06 "ZDI06. *During the episode of diarrhoea, was (NAME) given to drink a government recommended homemade fluid X? "
+la var zdi07 "ZDI07: Was anything (else) given to treat the diarrhoea?"
+
+la var zdi081 "Pill or Syrup: Zinc"
+la var zdi082 "Pill or Syrup: Antibiotic"
+la var zdi083 "Pill or Syrup: Antimotility"
+la var zdi084 "Pill or Syrup: Other (not antibiotic, zinc or antimotility)"
+la var zdi085 "Injection: Antibiotic"
+la var zdi086 "Unknown Pill or Syrup"
+la var zdi087 "Injection: Non-antibiotic"
+la var zdi088 "Unknown Injection"
+la var zdi089 "Intravenous"
+la var zdi0810 "Home remedy/ Herbal medicine"
+la var zdi0811 "Other"
+
+//Illness Prevention and Treatment: ARI//
+
+la var zar01 "ZAR01. At any time in the last two weeks, has (NAME) had an illness with a cough?"
+la var zar02 "ZAR02. When (NAME) had an illness with a cough, did he/she breathe faster than usual with short."
+la var zar03 "ZAR03. Was the fast or difficult breathing due to a problem in the chest or a blocked or runny nose?"
+la var zar04 "ZAR04.I would like to know how much (NAME) was given to drink during the illness with cough, including breast milk."
+la var zar05 "ZAR05. I would like to know how much (NAME) was given to eat during the illness with cough, was he/she given less than usual to eat"
+la var zar06 "ZAR06. Did you seek any advice or treatment for the illness from any source?"
+
+la define diff_breat 1 "Problem in the chest" 2 "Blocked or runny nose" 88 "Don't Know/No response"
+la values zar03 diff_breat
+
+la define illness_cough 1 "Nothing to drink" 2 "Much less" 3 "Somewhat less" 4 "About the same" 5 "More" 88 "Don’t Know/No response"
+la values zar04 illness_cough
+
+label define eatduring 1 "Never gave food" 2 "Stopped food" 3 "Much less" 4 "Somewhat less" 5 "About the same" 6 "More" 88 "Don't Know"
+la values zar05 eatduring
+
+la var zar071 "Public Sector: Government hospital"
+la var zar072 "Public Sector: Government health centre"
+la var zar073 "Public Sector: Village health worker/ Community Health Worker"
+la var zar074 "Public Sector: Mobile outreach/ clinic"
+la var zar075 "Private Medical Sector: Private hospital/ clinic"
+la var zar076 "Private Medical Sector: Private physician"
+la var zar077 "Private Medical Sector: Private pharmacy"
+la var zar078 "Private Medical Sector: Mobile clinic"
+la var zar079 "Relative/ Friend"
+la var zar0710 "Shop"
+la var zar0711 "Traditional Practitioner"
+la var zar0712 "Other"
+
+la var zar09 "ZAR09:Was (NAME) given any medicine to treat this illness?"
+
+la var zar101 "Antibiotic: Pill/ Syrup"
+la var zar102 "Antibiotic: Injection"
+la var zar103 "Anti-malarials"
+la var zar104 "Paracetamol/ Panadol/ Acetaminophen"
+la var zar105 "Aspirin"
+la var zar106 "Ibuprofen"
+la var zar107 "Don't Know/No response"
+la var zar108 "Other"
+
+//Illness Prevention and Treatment: Malaria//
+la var zma01 "ZMA01. At any time in the last two weeks, has (name) been ill with a fever?"
+la var zma02 "ZMA02. I would like to know how much (NAME) was given to drink during the illness with fever, including breast milk. Was he/she given"
+la var zma03 "ZMA03.I would like to know how much (NAME) was given to eat during the illness with fever, was he/she given less than usual to eat"
+la var zma04 "ZMA04.At any time during the illness, did (NAME) have blood taken from his/ her finger or heel for testing?"
+la var zma05 "ZMA05. Did you seek any advice or treatment for the illness from any source?"
+la var zma06 "ZMA06. From where did you seek advice or treatment?"
+
+la define ill_fever 1 "Nothing to drink" 2 "Much less" 3 "Somewhat less" 4 "About the same" 5 "More" 88 "Don’t Know/No response"
+la values zma02 ill_fever
+la define fever_eat 1 "Never gave food" 2 "Stopped food" 3 "Much less" 4 "Somewhat less" 5 "About the same" 6 "More" 88 "Don't Know/No response"
+la values zma03 fever_eat
+
+la define seek_advice 1 "Public Sector: Government hospital" 2 "Public Sector: Government health centre" 3 "Public Sector: Village health worker" 4 "Public Sector: Mobile outreach/ clinic" 5 "Private hospital/ clinic" 6 "Private Medical Sector: Private physician" 7 "Private Medical Sector: Private pharmacy" 8 "Private Medical Sector: Mobile clinic" 9 "Relative/ Friend" 10 "Shop" 11 "Traditional Practitioner" 12 "Other"
+la values zma06 seek_advice
+
+la var zma07 "ZMA07. Was (NAME) given any medicine to treat the fever or malaria from the health care provider?"
+
+la var zma08 "ZMA08. What medicine was (name) given?"
+
+la define medicine1 1 "Anti-malarials: Sp/ Fansidar" 2 "Anti-malarials: Chloroquine" 3 "Anti-malarials: Amodiaquine" 4 "Anti-malarials: Quninine" 5 "Anti-malarials: Combination with Artemisinin (ACT)" 6 "Anti-malarials: Country-specific CBD anti-malarial" 7 "Antibiotic Drugs: Pill/ Syrup" 8 "Antibiotic Drugs: Injection" 9 "Paracetamol/ Panadol/ Acetaminophen" 10 "Aspirin" 11 "Ibuprofen" 12 "Don't Know/No response" 13 "Other"
+la values zma08 medicine1
+
+la var zma10 "ZMA10.How long after the fever started did (NAME) first take (name of anti-malarial from ZMA08)"
+la define ant_mala 1 "Same day" 2 "Next day" 3 "2 days after the fever" 4 "3 days after the fever" 5 "4 or more days after the fever" 6 "Child did not take any anti-malarials" 88 "Don't Know/No response"
+la values zma10 ant_mala
+
+//DPT//
+label variable dpt01a"Does (name) have an Under-five card? May I see it?"
+label variable dpt01b"Interviewer: If unable to record information from card, tick appropriate box below and skip corresponding question below. (Interviewers may be unable to record information either because it is absent or because it is illegible)"
+label variable dpt02"How many DPT vaccinations are recorded on the card?"
+label variable dpt03"Is there a Measles or MMR vaccination recorded on the card?"
+label variable dpt04"Has (name) ever received a DPT vaccination – that is, an injection in the thigh or buttocks – to prevent him/her from getting three different infections called tetanus, whooping cough, and diphtheria?"
+label variable dpt04a"How many times was a DPT vaccine received?"
+label variable dpt05"Has (name) ever received a measles vaccination – that is, an injection in the upper arm?"
+label define under5_card 1 "Child has under five card, interviewer observed/ reviewed" 2 "Child has under five card, but card was not available for interviewer observation/ review" 3 "Child has a under-five card, but permission to see it was refused" 4 "Child does not have an under five card"
+label define unable_to_see_card 1 "Unable to record all DPT vaccination information" 2 "Unable to record measles or MMR vaccination information" 3 "Unable to record Vitamin A information"
+label values dpt01a under5_card
+label values dpt01b unable_to_see_card
+la value dpt03 yes_no
+
+//CESP//
+la var zsa01 "ZSA.01 Does this household have one or more children registered in sponsorship?"
+la var zsa02 "ZSA.02 Child Sponsorship is only for sponsored children and has nothing to do with non-sponsored children."
+la var zsa03 "ZSA.03 Child Sponsorship practiced here has nothing to do with community development"
+la var zsa04 "ZSA.04 Child Sponsorship divides the community rather than uniting the community"
+la var zsa05 "ZSA.05 In the last 12 months, can you think of an example of an idea that one of your children shared with you that you listened to and put the idea into practice?"
+
+la var zsa07 "ZSA.07 If yes, whose idea was this? Was it a son or daughter"
+la var zsa08 "ZSA.08 How old is the child who shared this idea?"
+la var zsa09 "ZSA.09 Have you used any public child protection services (police, social welfare, psychosocial services, legal aid, hotline)"
+la define son_dau 1 "Son" 2 "Daughter"
+la values zsa07 son_dau
+la define oldchild 1 "6-11 years" 2 "12-18 years" 3 "Other"
+label values zsa08 oldchild
+
+la var zsa11 "ZSA.11 The service was easily accessible (accessibility)"
+la var zsa12 "ZSA.12 The expenses incurred in accessing the service were legal and affordable (affordability)"
+la var zsa13 "ZSA.13 The service was delivered in a private and professional manner (Effective delivery of service)"
+la var zsa14 "ZSA.14 The amount of time to access and obtain the service was reasonable (Timeliness)"
+la var zsa15 "ZSA.15 The service was child-friendly"
+la var zsa16 "ZSA.16 Overall, how satisfied or dissatisfied were you with the quality of the child protection services you received?"
+la define agree_disagree 1 "Strongly Agree" 2 "Agree" 3 "Disagree" 4 "Strongly Disagree" 5 "Don’t know/does not apply"
+la values zsa11 zsa12 zsa13 zsa14 zsa15 zsa16 agree_disagree
+
+la var zsa17 "ZSA.17 Do you believe that in order to bring up, raise, or educate a child properly, the child should be physically punished?"
+
+la var zsa18a "ZSA.18a If she goes without telling him"
+la var zsa18b "ZSA.18b She neglects the children"
+la var zsa18c "ZSA.18c If argues with him"
+la var zsa18e "ZSA.18e If she refuses to have sex with him"
+la var zsa18f "ZSA.18f If she burns the food"
+
+la var zsa19a "ZSA.19a There are times when a woman deserves to be beaten"
+la var zsa19b "ZSA.19b A woman should tolerate violence to keep her family together"
+la var zsa19c "ZSA.19c A man using violence against his wife is a private matter that shouldn't be discussed outside the couple"
+la var zsa19d "ZSA.19d Men need sex more than women do"
+la var zsa19e "ZSA.19e A woman who has sex before she marries does not deserve respect"
+la var zsa19f "ZSA.19f It is a woman's responsibility to avoid getting pregnant"
+la var zsa19g "ZSA.19g Only when a woman has a child is she a real woman"
+la var zsa19h "ZSA.19h A woman's role is taking care of her home and family"
+la var zsa19i "ZSA.19i A man should have the final word about decisions in his home"
+la var zsa19j "ZSA.19j A woman should obey her husband in all things"
+la define gem 1 "Agree" 2 "Partially Agree" 3 "Disagree"
+la values zsa19a zsa19b zsa19c zsa19d zsa19e zsa19f zsa19g zsa19h zsa19i zsa19j gem
+
+la var htp11 "Early marriages"
+la var htp12 "Sexual cleansing"
+la var htp13 "Harmful Initiation teachings(i.e,promoting early sex debut)"
+la var htp14 "Child Labor(e.g. Cattle heading instead of going to school, employing minors)"
+la var htp15 "Harmful Marriage teachings(i.e., sex enhancers.GBV)"
+la var htp16 "None"
+la var htp17 "Other Specify" 
+
+la var htp3 "Is there a social traditional practice that you believed but recently you stopped believing in?"
+
+la var htp41 "Early marriages"
+la var htp42 "Sexual cleansing"
+la var htp43 "Harmful Initiation teachings(i.e,promoting early sex debut)"
+la var htp44 "Child Labor(e.g. Cattle heading instead of going to school, employing minors)"
+la var htp45 "Harmful Marriage teachings(i.e., sex enhancers.GBV)"
+la var htp46 "None"
+la var htp47 "Other Specify" 
+
+la var zsa21 "ZSA.21 This community is able to tackle the most difficult situations because we have the same goals."
+la var zsa22 "ZSA.22 When our community undertakes activities to improve child well-being, I know that those assigned the task will work hard until it is completed successfully."
+la var zsa23 "ZSA.23 People in this community work well together to improve the well-being of all children, not just those within their own family."
+la var zsa24 "ZSA.24 The activities that are being implemented to improve the well-being of children are the most relevant and important activities"
+la var zsa25 "ZSA.25 People in this community readily help each other in times of need."
+la var zsa26 "ZSA.26 People in this community tend to trust one another"
+la var zsa27 "ZSA.27 The members of this community are accepted by others whatever their background"
+la var zsa28 "ZSA.28 If I needed help other people in the community would help me"
+la var zsa29 "ZSA.29 If somebody found something valuable I had lost they would probably return it to me."
+la var zsa30 "ZSA.30 If there was a community meeting to discuss local issues I would attend it."
+la var zsa31 "ZSA.31 I will be able to achieve most of the goals that I have set for myself"
+la var zsa32 "ZSA.32 When facing difficult tasks, I am certain that I will accomplish them."
+la var zsa33 "ZSA.33 In general, I think that I can obtain outcomes that are important to me"
+la var zsa34 "ZSA.34 I believe I can succeed at most any endeavor to which I set my mind"
+la var zsa35 "ZSA.35 I will be able to successfully overcome many challenges."
+la var zsa36 "ZSA.36 I am confident that I can perform effectively on many different tasks"
+la var zsa37 "ZSA.37 Compared to other people, I can do most tasks very well."
+la var zsa38 "ZSA.38 Even when things are tough, I can perform quite well."
+label define strongagree 1 "Strongly agree" 2 "Agree" 3 "Neither agree or disagree" 4 "Disagree" 5 "Strongly disagree"
+la values zsa21 zsa22 zsa23 zsa24 zsa25 zsa26 zsa27 zsa28 zsa29 zsa30 zsa31 zsa32 zsa33 zsa34 zsa35 zsa36 zsa37 zsa38 strongagree
+
+la var zsa41 "ZSA.41 After reporting, is there any action taken?"
+la var zsa42 "ZSA.42 Are your decision making in matters of life influenced on biblical values"
+
+la var zsa43 "ZSA.43 Which of the following values influence your decision making?"
+la define influence 1 "Steward of God’s resources" 2 "Equality of Male and Female" 3 "Peace and reconciliation" 4 "Advocacy for the oppressed" 5 "Other (Specify)"
+la values zsa41 influence
+
+la var zsa44 "ZSA.44 Does any of your children attend any club? Or participate in any children's groups"
+la var zsa45 "ZSA.45 How many of your children 6-18 years old participate regularly in any children’s clubs?"
+la var zsa46 "ZSA.46 Do you have a children's council in this area?"
+
+la var zsa47 "ZSA.47 If Yes, how often do they meet?"
+la var zsa48 "ZSA.48 Who is in these groups?"
+la var zsa49 "ZSA.49 What topics are discussed at the meeting?"
+
+la define often_meet 1 "Daily" 2 "Weekly" 3 "Bi-monthly" 4 "Monthly" 5 "Four times in a year" 6 "Two times in a year" 7 "Once every year"
+la values zsa47 often_meet
+
+la define groups 1 "Children only" 2 "Adults only" 3 "Both children and adults"
+la values zsa48 groups
+
+la define topics 1 "Capacity building" 2 "Advancing the Christian Faith" 3 "Recreation/Moral" 4 "Hospitality" 5 "Role Models" 6 "Fundraising" 7 "Other"
+la values zsa49 topics
+
+label values zsa01 zsa02 zsa03 zsa04 zsa05 fies1 fies2 fies3 fies4 fies5 fies6 fies7 fies8 ynd
+label values zsa44 zsa46 zsa41 zsa42 htp3 zsa18a zsa18b zsa18c zsa18e zsa18f zsa17 zsa09 zma07 zma01 zma04 zma05 zar09 zar01 zar02 zar06 zbf19 hit03 snu10 snu11 snu12 snu13 snu14 snu15 snu16 snu17 snu18 snu19 snu01 snu02 snu03 snu05 zbf01 zbf09 zbf10 zbf11 zbf12 zbf13 zbf15 zbf16 zbf18 zbf02 ic00a wic08 wpn06 wic01 wic02 wpv01 wpv02 wpv03 wpv04 wpc03 wpc01 wds00a dm05 dm06 dm07 dm08 dm10 bws18 bws10 bws11 bws12 bws04 bws06 gne01 fdd01 fdd02 fdd03 fdd04 fdd05 fdd06 fdd07 fdd08 fdd09 fdd10 fdd11 fdd12 c01 hhe04 ecb03 sfi5 yes_no_dontk
+label values htp11 htp12 htp13 htp14 htp15 htp16 htp17 zar101 zar102 zar103 zar104 zar105 zar106 zar107 zar108 zar071 zar072 zar073 zar074 zar075 zar076 zar077 zar078 zar079 zar0710 zar0711 zar0712 zdi081 zdi082 zdi083 zdi084 zdi085 zdi086 zdi087 zdi088 zdi089 zdi0810 zdi0811 wic091 wic092 wic093 wic094 wic095 wic096 wic097 wic098 wic099 wic0910 wic0911 wic041 wic042 wic043 wic044 wic045 wic046 wic031 wic032 wic033 wic034 wbe021 wbe022 wbe023 wbe024 wbe025 wbe026 wbe027 wbe028 wbe029 wbe0210 wpc021 wpc022 wpc023 wpc024 wpc025 wpc026 wpc027 wpc028 true1 true2 true3 true4 true5 true6 true7 true8 true9 true10 true11 true12 true13 true14 wds021 wds022 wds023 wds024 wds025 wds026 wds027 wds028 wds029 wds0210 wds011 wds012 wds013 wds014 wds015 wds016 wds017 wds018 wds019 wds0110 wds0111 dm13 dm15 dm18 dm20 dm111 dm112 dm113 dm114 dm115 dm116 dm1188 bwh241 bwh242 bwh243 bwh244 bwh245 bwh246 bwh247 bwh248 bws081 bws082 bws083 bws084 bws091 bws092 bws093 bws094 bws095 bws096 bws0977 ws051 ws052 ws053 ws054 ws055 ws056 ws057 ws058 note111 note112 note113 note114 note115 note116 note117 note118 note119 note1110 gne021 gne022 gne023 gne024 ffs021 ffs022 ffs023 ffs024 ffs025 ffs026 ffs027 ffs028 ffs029 ffs0210 ffs0211 ffs0212 sfi29 sfi30 sfi26 sfi21 hhe061 hhe062 hhe063 hhe064 hhe065 hhe066 hhe067 sfi121 sfi122 sfi123 sfi124 sfi125 sfi126 sfi127 sfi128 sfi91 sfi92 sfi93 sfi94 sfi95 sfi96 sfi31 sfi32 sfi33 sfi34 sfi35 sfi11 sfi12 sfi13 sfi14 sfi15 hhe051 hhe052 hhe053 hhe054 hhe055 hhe056 hhe057 hhe058 hhe059 hhe0510 hhe0511 hhe0512 hhe0513 ecb011 ecb012 ecb013 ecb014 ecb015 ecb016 ecb017 yes_no
+
+
+
+
+
+/////////END OF CODING/////////////Capture log close
+log using <>, replace text
+version 13.1
+set linesize 80
+set scheme s2color
+clear all
+macro drop _all
+
+//Husehold demographics variable//
+label var hdm06 "Total number of household members"
+label variable hdm07_0_5_m "Males aged 0-5 years"
+label variable hdm07_6_11_m "Males aged 6-11 years"
+label variable hdm07_12_18_m "Males 12-18 years"
+label var hdm07_19_49_m "Males 19-49 years"
+label variable hdm07_50_m "Males over 50 years"
+label variable hdm07_0_5_f "FmMales aged 0-5 years"
+label variable hdm07_6_11_f "Females aged 6-11 years"
+label variable hdm07_12_18_f "Females 12-18 years"
+label var hdm07_19_49_f "Females 19-49 years"
+label variable hdm07_50_f "Females over 50 years"
+label var sex "Gender of respondent"
+label var age "Age of respondent"
+label define sex 1 "Male" 2 "Female"
+label values sex sex
+
+//Total number by age groups//
+label variable c_boys "Total number of boys"
+label variable c_girls "Total number of girls"
+label variable c_children "Total number of children"
+label variable c_adults "Total number of adults"
+
+
+label var hhr7 "HHR7. What is the highest level of education that the household head or caregiver attained?"
+label var hhr8 "HHR8. What is the marital status of the household head?"
+label var hhr9 "HHR9. Does the household have a child aged 0 to 18 years"
+label var hhr9a "HHR9a. Does the household have ANY child aged 0 to 18 years who has a birth certificate?"
+label var hhr9b "HHR9b. How many children have a birth certificate?"
+label var hhr10 "HHR10. Are all the children in the household aged 6- 18 years currently attending school?"
+label var hhr11 "HHR11. Do they all attend school regularly (by regularly, this means not missing school at least 4 times in a month)"
+label var hhr12"HHR12. Did they all attend school yesterday?"
+label var hd114"HD114. Do you have a child aged  3-6 years only?"
+label var hd115 "HD115. Do they Attendquality pre-primary (for age 3-6 years only)"
+label var hdi08"HDI08. If under 18, is child registered with WV?"
+label var hdi09"HDI09. If under 18, is child an orphan?"
+label var hdi10a"HDI10a.If under 18, is child having difficulty SEEING:"
+label var hdi10b"HDI10b.If under 18, is child having difficulty HEARING:"
+label var hdi10c"HDI10c.If under 18, is child having difficulty WALKING/CLIMBING"
+label var hdi10d"HDI10d.If under 18, is child having difficulty REMEMBERING/CONCETRATING"
+label var hdi10e"HDI10e.If under 18, is child having any of the difficulty SELFCARE:"
+label var hdi10f"HDI10f.If under 18, is child having any of the difficulty COMMUNICATING/BEINGUNDERSTOOD"
+label define yes_no 1 "Yes" 0 "No"
+label define educlevel 1 "Never attended" 2 "Lower primary ( grades 1-4)" 3 "Upper primary ( grades 5-7)" 4 "Lower secondary ( grades 8-9)" 5 "Upper secondary (10-12)" 6 "Tertiary (university/college)" 7 "Other" 8 "Dont know" 9 "Not attending school"
+label value hhr7 educlevel 
+label define status 1 "Single" 2 "Married" 3 "Co-habiting" 4 "Divorced/separated" 5 "Widow/Widower" 6 "Not applicable"
+label values hhr8 status
+label define reg1 1 "Yes" 2 "No" 3 " N/A"
+label value hhr9 reg1
+label value hhr9a reg1
+label value hhr10 hhr11 hhr12 hd114 hd115 hdi08 hdi09 reg1
+label define diff 1 "No Difficulty" 2 "Yes – some difficulty" 3 "Yes – a lot of difficulty" 4 "Yes – cannot do at all"
+label value hdi10a hdi10b hdi10c hdi10d  hdi10e hdi10f diff
+//ER&R//
+*Labeling variables on ER&R*
+label var mz1 "Sponsorship"
+label var mz2 "PD Hearth"
+label var mz3 "Reading clubs"
+label var mz4 "savings group"
+label var mz5 "Celebrating Families"
+label var mz6 "WASH activities"
+label var mz7 "Ending child marriage"
+label var mz8 "Never participated in the activities"
+label value mz1 mz2 mz3 mz4 mz5 mz6 mz7 mz8 yes_no
+
+label var seed001 "Which of the following best describe your land ownership status?"
+label var seedd002 "Other, specify"
+label var seed002 "EL&R2. What is the total area of land that you own"
+label var seed003 "EL&R3. Please specify the unit of measurement"
+label var seed003_other "Other units, specify"
+label var seed004 "EL&R4. What is the main agricultural activity that you engage in?"
+label var seed004_other "Other, specify"
+label var seed005 "EL&R5. How long have you been farming?"
+label var seed005_s "Select unit"
+
+label define land_own 1 "I own and cultivate land" 2 "I own but don’t cultivate the land" 3 "Don't own" 4 "Don't cultivate" 5 "I rent the land I cultivate from someone else" 6 "I rent out the land I own to someone else" 7 "Other (specify" 
+label values seed001 land_own
+label define tot_are 1 "Hectares" 2 "Acres" 3 "Limas" 4 "Other"
+label values seed002 tot_are
+label define agr_act 1 "Livestock farming" 2 "Vegetable farming/ gardening" 3 "Crop farming" 4 "Others ( Specify) i.e., fish farming, forestry)" 5 "Not Applicable"
+label values seed004 agr_act
+label define farming 1 "Years" 2 "Months"
+label values seed005_s farming
+//PPI//
+label variable hppo1 " In which province does this household live?"
+label define ppi_2  1 "Central" 2 "Eastern" 3 "North Western" 4 "Northern" 5 "Lusaka" 6 "Southern" 7 "Luapula"
+label values hppo1 ppi_2
+label variable hppo2 "HPPO2.How many members does this household have?"
+label define members 1 "More than 6" 2 "5 or 6" 3 "4 or less" 5 "None"
+label values hppo2 members
+label variable hppo3 "HPP03. Are all household members ages 6 to 12 currently attending school?"
+label define ppi_3 1 "At least one child between 6 and 12 is not attending school" 2 "Everyone aged between 6 and 12 is attending school" 3 "No one aged between 6 and 12"
+label values hppo3 ppi_3
+label variable hppo4 "HPP04.  Is your house connected to electricity?"
+label variable hppo5 "HPP05. Does this household own a Television?"
+label variable hppo6 "HPP06. Does this household own a Mbaula/Brazier?"
+label variable hppo7 "HPP07. Does this household own a Gas or Electric stove?"
+label variable hppo8 "HPP08. Does this household own an Iron?"
+label define ppi_8  1 "No" 2 "electric" 3 "non-electric"
+label values hppo8 ppi_8
+label variable hppo9 "HPP09. Does this household own a Lounge Suite/Sofa?"
+label variable hppo10 "HPP10. Did this household purchase/consume/receive milk (fresh), milk (powdered, excl. baby milk), cheese, or other dairy products during the last 2 weeks?"
+label values hppo4 hppo5 hppo6 hppo7 hppo9 hppo10 yes_no
+
+//Household Economy//
+
+label var hhe01 "HHE01.In the past three months did your household sell any assets?"
+label var hhe021 "Livestock"
+label var hhe022 "Productive"
+label var hhe023 "Transport"
+label var hhe024 "Household"
+label var hhe025 "Furniture"
+label var hhe03 "HHE03.What was the main reason for selling assets?"
+label define yes_no_dontk 1 "Yes" 2 "No" 3 "Dont know"
+label values hhe01 yes_no_dontk
+label define m_reason 1 "No longer needed" 2 "Upgrade – to purchase a new asset" 3 "Pay daily expenses" 4 "Buy food for household" 5 "Pay medical expense" 6 "Pay debt" 7 "Pay for social event" 8 "Pay funeral" 9 "Pay school" 10 "Other (specify)"
+label values hhe03 m_reason
+label values hhe021 hhe022 hhe023 hhe024 hhe025 yes_no
+
+
+
+//Economic Development//
+       
+
+label var eed01 "EED01.Is there one or more household members earning a regular income to meet the needs of the household?"
+label var eed02 "EED02.How many members aged less than 13 years earn a regular income?"
+label var eed03 "EED03.How many members aged 13-24  years earn a regular income?"
+label var eed04 "EED04.How many members aged greater than 24 years earn a regular income?"
+label var eed05 "EED05.What is the main source of that regular income?"
+label var other_regular "Other, specify"
+label var eed06 "EED06.Does the household have an alternative source of income to rely on, should the main source of income be lost?"
+label var eed07 "EED07. Were you trained in any economic development activity?"
+label values eed01 eed06 eed07 yes_no_dontk
+label define source 1 "Sale / exchange of own produce (farm - Subsistence farming, crop sales, livestock sales)" 2 "Self-employed/ Small business (skilled trade eg carpentry/ retail shop/ weaving/ pottery)" 3 "Employment (wage or formal)" 4 "Petty trade" 5 "Casual labour" 6 "Remittances" 7 "Other, specify"
+label values eed05 source
+
+//Basic Needs//
+label variable hbn01 "Two sets of clothes"
+label variable hbn02 "A pair of shoes"
+label variable hbn03 "A blanket for sleeping"
+label variable hbn04 "HBN04.In past year, were you able to provide all the children in your household (5-18 years) protection from mosquitoes while they sleep – such as mosquito bed nets,  repellent coils, screens etc?"
+label values hbn01 hbn02 hbn03 hbn04 yes_no_dontk
+
+//EL&R71. Savings/ Financial Inclusions//
+label variable hhe04 "HHE04.In the past three months, did you or any member of your household borrow money?"
+    
+label var hhe051 "Buy food"
+label var hhe052 "Pay for health care or medical services"
+label var hhe053 "Pay for funeral"
+label var hhe054 "Pay for social event"
+label var hhe055 "To buy agricultural input"
+label var hhe056 "To buy other productive asset"
+label var hhe057 "To pay for education"
+label var hhe058 "To do small business"
+label var hhe059 "To buy transport asset"
+label var hhe0510 "To buy household asset"
+label var hhe0511 "To buy furniture asset"
+label var hhe0512 "Pay off another loan"
+label var hhe0513 "Other  (specify)"
+
+label var other_borrow "Other specify"
+
+label var hhe061 "Cash transfer (e.g. pensions, disability grant, child grant)"
+label var hhe062 "Assistance for school fees and other monetary levies"
+label var hhe063 "Material support for education (e.g. uniforms, school books etc)"
+label var hhe064 "Income generation support in cash or kind e.g. agricultural inputs"
+label var hhe065 "Food assistance"
+label var hhe066 "Material or financial support for shelter"
+label var hhe067 "Other (specify)"
+
+
+label var hhe06a "other specify"
+label define received 1 "Cash transfer (e.g. pensions, disability grant, child grant)" 2 "Assistance for school fees and other monetary levies" 3 "Material support for education (e.g. uniforms, school books etc)" 4 "Income generation support in cash or kind e.g. agricultural inputs" 4 "Food assistance" 5 "Material or financial support for shelter" 6 "Other (specify)"
+
+
+
+label var ecb011 "Savings Group/Solidarity group"
+label var ecb012 "Micro credit agency or organisation"
+label var ecb013 "Bank or credit union"
+label var ecb014 "Money lender (individual)"
+label var ecb015 "I don’t need to borrow money"
+label var ecb016 "I don’t want to borrow money"
+label var ecb017 "Other (specify)"
+
+label var ecb02 "ECB02.Are you able to access the credit you need – borrowing money when you need in the amount you need it?"
+label define credit 1 "All of the time" 2 "Most of the time" 3 "Some of the time" 4 "None of the time" 5 "Don’t know"
+label values ecb02 credit
+label var ecb03 "ECB03.Do you, or any member of your household, have a formal means of saving money in cash form? For example, an account with a bank or credit union?"
+
+label var sfi11 "Friends and family"
+label var sfi12 "Savings group"
+label var sfi13 "Bank"
+label var sfi14 "Microfinance institution"
+label var sfi15 "Credit union"
+
+
+label var sfi31 "From relatives and friends"
+label var sfi32 "Drawing on my savings"
+label var sfi33 "Selling assets such as livestock, furniture etc."
+label var sfi34 "I cannot get any money from anywhere"
+label var sfi35 "Other (specify)"
+label var sfi4 "other"
+
+label var sfi5 "SFI5. Do you personally have a bank account that is registered in your name?"
+
+label var not "Type of Bank Account"
+label define bank 1 "Bank" 2 "Mobile Money"
+label values not bank
+
+label var sfi7 "SFI7.What is the main reason you do not have a bank account?"
+label define bank_reas 1 "I do not know what it is" 2 "I do not have money" 3 "I do not have enough money to make transactions" 4 "I do not know how to open one" 5 "There are no banks close to where I live" 6 "I never thought about using a bank" 8 "I do not need one, I do not make any transactions" 9 "Registration fee is too high" 10 "Fees for using a bank account are too high" 11 "Banks do not offer the services I need" 12 "Others (specify)"
+label values sfi7 bank_reas
+
+label var var170 "SFI11. When was the last time you made a deposit or withdrawal using a bank account or used a bank account for any other financial activity?"
+label var var171 "SFI14. When was the last time you used your mobile money account for any transactions?"
+label define acc_dep 1 "Today" 2 "Yesterday" 3 "Past 7 days" 4 "Past 30 days" 5 "Past 90 days" 6 "More than 90 days ago" 7 "Never" 8 "Don’t know"
+label values sfi11 sfi14 acc_dep
+
+label var sfi91 "Village Savings and Lending Group"
+label var sfi92 "Money lenders"
+label var sfi93 "Rotation Savings and Lending Groups (Cilimba)"
+label var sfi94 "Microfinance Institutions such as Vision Fund"
+label var sfi95 "Family and friends"
+label var sfi96 "Other"
+
+label var sfi10 "SFI10.When was the time you used these services or any financial activities?"
+
+
+label var sfi121 "Today"
+label var sfi122 "Yesterday"
+label var sfi123 "Past 7 days"
+label var sfi124 "Past 30 days"
+label var sfi125 "Past 90 days"
+label var sfi126 "More than 90 days ago"
+label var sfi127 "Never"
+label var sfi128 "Don’t know"
+
+label var sfi12 "SFI12. When was the last time you used these services or service providers for any financial activities?"
+
+
+label var var188 "SFI15. Approximately, how much money do you earn/ make in a year from all the activities you engage in?"
+label define money 1 "Less than K1,000" 2 "K1,000 – K5,000" 3 "K5,000 – K10,000" 4 "K10,000 – K15,000" 5 "K15,000 – K20, 000" 6 "K20, 000 and above" 7 "Don’t know"
+label values var188 money
+
+label var var189 "SFI16.If you compare how much you are earning now and five years ago would you say your earnings have….."
+label define earnings 1 "Increased" 2 "Remained the same" 3 "Decreased"
+label values var189 earnings
+
+label var sfi17 "SFI17.Approximately what percentage of your income is saved?"
+label define percent 1 "0" 2 "Less than 10%" 3 "11-30%" 4 "31-50%" 5 "More than 50%"
+label values sfi17 percent
+label var sfi18 "SFI18. If yes, where do you save your money?"
+label define save_money 1 "Bank/ Credit Union" 2 "Inside the house" 3 "Savings Group" 4 "With family members" 5 "Microfinance institution" 6 "No savings" 7 "Other (specify)"
+label values sfi18 save_money
+
+label var sfi19 "SFI19.What do you believe is the main barrier to building up a savings?"
+label define barrier 1 "No access to bank/credit union account" 2 "Cost of living in is too expensive" 3 "Family/Wants/ pressure" 4 "No experience,not sure how best to save money" 5 "Other, please specify"
+label values sfi19 barrier
+
+
+label var sfi21 "SFI21. Do you have any outstanding debts?"
+label var sfi22 "SFI22. What is the main source of this debt?"
+label values sfi22 save_money
+
+label var sfi24 "SFI24. What is the main reason for this debt?"
+label define debt 1 "Daily expenses (food, housing, transport)" 2 "Marriage/cultural functions" 3 "Medical Fees" 4 "School Fees" 5 "Entertainment (Sport, music, etc)" 6 "Alcohol, Cigarettes, etc" 7 "Agricultural inputs/ business related" 8 "Other, please specify"
+label values sfi24 debt
+
+label var sfi26 "SFI26. Are there barriers preventing you from starting your own small business?"
+label var sfi27 "SFI27. What do you believe are the primary barriers preventing you from starting your own small business?"
+label define bar_prev 1 "No money or access to loans/credit" 2 "Not sure what type of business to start" 3 "Not motivated to manage a business" 4 "No experience, not sure how to manage a business" 5 "Other, please specify:" 
+label values sfi27 bar_prev
+
+label var sfi29 "SFI29. Are there options to access training on small business development in the area where you live?"
+label var sfi30 "SFI30. If yes, have you participated in any courses before?"
+label var var205 "SFI31. If YES, who provided the training?"
+label define training 1 "World Vision" 2 "Other NGO" 3 "Government" 4 "Other (specify)"
+label values var205 training
+
+label var var207 "SFI33. If training is available and you have not attended, why haven’t you participated in a training yet?"
+label define attended 1 "No money" 2 "No time" 3 "No interest" 4 "No friends to join in the training course" 5 "Not helpful" 6 "Not available in my area" 7 "Other, please specify:"
+label values var207 attended
+
+//Food Supply//
+label var ffs021 "January"
+label var ffs022 "February"
+label var ffs023 "March"
+label var ffs024 "April"
+label var ffs025 "May"
+label var ffs026 "June"
+label var ffs027 "July"
+label var ffs028 "August"
+label var ffs029 "September"
+label var ffs0210 "October"
+label var ffs0211 "November"
+label var ffs0212 "December"
+
+
+//Meal Frequency//
+label var fmf01 "FMF01.How many meals (including porridge or bread) did adults eat yesterday in your household?"
+label var fmf02 "FMF02. How many meals (including porridge or bread) did the children eat yesterday in your household?"
+
+label var c01 "C01.In the last 12 months, did you or your household suffer a shock? Such as the loss of a main income, crop failure, sickness of a breadwinner or unaffordable costs that had to be paid out?"
+label var c02 "C02. What did you do to overcome and manage the situation?"
+label var c03 "C03. Think back to how your living situation was before this shock. And think how it is now. Is your living situation now, the same as it was before the shock? Is it better in some ways? Or is it worse?"
+label define situation 1 "better than before" 2 "same as before" 3 "worse than before" 4 "don’t know"
+label values c03 situation
+
+
+//Household Diet Diversity//
+label var fdd01 "FDD01. a) Any ( starch food e.g. nshima), bread, rice, noodles, biscuits or any other foods made from millet, sorghum, maize, rice, wheat or (other locally available grain)?"
+label var fdd02 "FDD02. b) Any potatoes, yams, manioc, cassava or any other foods made from roots or tubers?"
+label var fdd03 "FDD03. c) Any vegetables?"
+label var fdd04 "FDD04. d) Any fruits?"
+label var fdd05 "FDD05. e) Any beef, pork, lamb goat, rabbit, wild game, chicken, duck or other birds, liver, kidney, hear or other organ meats?"
+label var fdd06 "FDD06. f) Any eggs?"
+label var fdd07 "FDD07. g) Any fresh or dried fish or shellfish?"
+label var fdd08 "FDD08.h) Any food made from beans, peas, lentils or nuts?"
+label var fdd09 "FDD09. i) Any cheese, yogurt, milk or other milk product?"
+label var fdd10 "FDD10. j) Any foods made with oil, fat or butter?"
+label var fdd11 "FDD11. k) Any sugar or honey?"
+label var fdd12 "FDD12. l) Any other foods such as coffee or tea?"
+
+//Food Insecurity Experience Scale (FIES)//
+label var fies1 "FIES1. You were worried you would not have enough food to eat?"
+label var fies2 "FIES2.You ate only a few kinds of foods?"
+label var fies3 "FIES3. You were unable to eat healthy and nutritious food?"
+label var fies4 "FIES4. You ate less than you thought you should?"
+label var fies5 "FIES5. You had to skip a meal?"
+label var fies6 "FIES6. Your household ran out of food?"
+label var fies7 "FIES7. You were hungry but did not eat?"
+label var fies8 "FIES8. You went without eating for a whole day?"
+label define ynd 1 "Yes" 0 "No" 88 "Dont know"
+
+//Natural Environment//
+label var gne01 "GNE01. Is the soil in your fields or garden kept covered all year to improve soil quality?"
+
+label var gne021 "crop residues, other plant or tree matter"
+label var gne022 "mulches"
+label var gne023 "cover crops (examples: beans, legumes, clover, cowpeas)"
+label var gne024 "other"
+
+//Sustainable Practices//
+label var note111 "Farmer Managed Natural Regeneration [FMNR]"
+label var note112 "Improved seeds"
+label var note113 "Improved composting system"
+label var note114 "Pot holling"
+label var note115 "Refraining from burning crop residues/zero burning"
+label var note116 "Livestock vaccination"
+label var note117 "Mastitis monitoring (dairy)"
+label var note118 "Supplementary feeding (livestock)"
+label var note119 "Improved livestock breeds"
+label var note1110 "Other"
+
+//Women Ownership and control//
+label variable ewc01 "Q1: Who usually decides how much of the staple crops grown by your household will be kept for consumption in the household and how much will be sold?"
+label variable ewc02 "Q2: Who usually decides how much of the vegetables grown by your household will be kept for consumption in the household and how much will be sold?"
+label variable ewc03 "Q3: Who usually decides how to spend the income that you bring into the household?"
+label variable ewc04 "Q4: Who usually decides how to spend the income that your partner brings into the household?"
+label variable ewc05 "Q5: Who usually decides about making smaller purchases, such as food and other less expensive needs?"
+label variable ewc06 "Q6: Who usually decides about making more expensive purchases, such as new household equipment/items?"
+label variable ewc07 "Q7: Who usually decides on which family members you will visit and when?"
+label variable ewc08 "Q8: Who usually decides whether your child will be taken for health care to a health facility when s/he is sick?"
+label variable ewc09 "Q9: Who usually decides whether you or your partner will use any types of contraception, such as condoms or pills?"
+label variable ewc10 "Q10: Who decides how many children you will have?"
+label define female_spo 1 "Respondent herself" 2 "Husband/partner" 3 "Respondent and husband/ partner jointly" 4 "Another Household member" 5 "Respondent and another household member" 6 "Someone outside the household" 7 "Household not involved in this activity" 88 "Dont know"
+label values ewc01 ewc02 ewc03 ewc04 ewc05 ewc06  ewc07 ewc08 ewc09 ewc10 female_spo 
+
+
+label values sfi12 sfi10 acc_dep
+
+
+//INTEGRATED WATER, SANITATION AND HYGIENE (iWASH)//
+label var bws01 "BWS01.  What is the main source of drinking water used by members of your household?"
+label define main_sou1 1 "Piped into dwelling" 2 "Piped into yard/ plot" 3 "Piped into neighborhood" 4 "Public tap/ standpipe" 5 "Borehole ((with handpump/pump )" 6 "Protected well" 7 "Unprotected well" 8 "Protected spring" 9 "Unprotected spring" 10 "Rainwater" 11 "Water kiosk" 12 "Surface water (river, dam, pond, stream)" 13 "Bottled water" 14 "Other (specify)"
+label values bws01 main_sou1
+
+label var bws01b "BWS01b. Where is that water source located?"
+label var bws02 "BWS02. Is water Available?"
+label var bws03 "BWS03. How long does it take for members of your household to go there, get water, and come back?"
+label var bws03_time "BWS03. How long does it take for members of your household to go there, get water, and come back?"
+label var wash109 "WASH11. How many 20 liters do you collect and use per day?"
+label var bws04 "BWS04. Do you or any other member of this household do anything to the water to make it safer to drink?"
+
+label define wat_loc1 1 "In own dwelling" 2 "In own yard / plot" 3 "Elsewhere"
+label values bws01b wat_loc1
+
+label define wat_ava1 1 "Yes, water is always available" 2 "No, water is available most of the time" 3 "No, water is available some of the time" 4 "No, water is rarely available" 5 "Don’t know"
+label values bws02 wat_ava1
+
+label define how_long1 1 "Members do not collect" 2 "Minutes" 3 "Hours" 4 "Don’t know"
+label values bws03 how_long1
+
+
+label var ws051 "Boil"
+label var ws052 "Add bleach/ chlorine"
+label var ws053 "Strain through cloth"
+label var ws054 "Use water filter (ceramic, sand, composite)"
+label var ws055 "Solar disinfection"
+label var ws056 "Let it stand and settle"
+label var ws057 "Other (specify)"
+label var ws058 "Don’t know"
+
+label var bws06 "BWS06.Do you store your drinking water?"
+
+label var bws07 "BWS07.May I see the main container(s) where you store it?"
+label define container 1 "Yes, permission granted" 2 "No, permission not granted"
+label values bws07 container
+
+label var bws081 "Narrow mouth (<10 cm)"
+label var bws082 "Spigot / Tap"
+label var bws083 "Lid or fitted cover"
+label var bws084 "Covered filtration reservoir with tap"
+
+label var bws091 "Water poured directly from container"
+label var bws092 "Dispensed through a spigot or spout"
+label var bws093 "Removed with jar, bowl, bucket, or cup"
+label var bws094 "Removed with dipper or ladle"
+label var bws095 "Removed with hands"
+label var bws096 "Water not stored in container"
+label var bws0977 "Other (please specify)"
+
+label var bws10 "BWS10.Is the storage container beyond the reach of animals (1 meter or more from the ground)?"
+label var bws11 "BWS11.[Observe] Is the storage container clean (visibly free of dirt, debris, garbage, fecal matter, etc.)?"
+label var bws12 "BWS12. Does your household provide support to the water system"
+
+label var bws13 "BWS13.How does your household contribute support to the water system?"
+label define contri 1 "Money" 2 "Goods" 3 "Labour" 4 "Other"
+label values bws13 contri
+
+label var bws14 "BWS14.When does your household contribute to the water system?"
+label define wat_sys 1 "On a regular time-interval" 2 "When there is a problem" 3 "When able to" 4 "When making upgrades" 5 "Other"
+label values bws14 wat_sys
+
+label var bws15 "BWS15. What kind of toilet facility do members of your household usually use?"
+label define facility 11 "Flush To Piped Sewer System" 12 "Flush To Septic Tank" 13 "Flush To Pit Latrine" 14 "Flush To Open Drain" 18 "Flush To Don’t know Where" 21 "Ventilated Improved Pit Latrine" 22 "Pit Latrine With Slab" 23 "Pit Latrine Without Slab /Open Pit" 31 "Composting Toilet" 41 "Bucket" 51 "Hanging Toilet /Hanging Latrine" 95 "No Facility / Bush / Field" 96 "Other (Specify)"
+label values bws15 facility
+
+label var bws18 "BWS18 Do you share this facility with others who are not members of this household?"
+
+label var bwh21 "BWH21. Can you please show me where members of your household most often wash their hands?"
+label define wash_hand 1 "Fixed facility observed - Sink/tap in the dwelling or yard" 2 "Mobile object observed - bucket/jug/kettle" 3 "Tippy-tap" 4 "No hand-washing place" 5 "No permission to see" 6 "Other reason (specify)"
+label values bwh21 wash_hand
+
+label var bwh22 "BWH22.Observe availability of water at the place for hand-washing."
+label define ava_wat 1 "Water is available" 2 "Water is not available"
+label values bwh22 ava_wat
+label var bwh23 "BWH23.Observe availability of soap or detergent at the place for hand-washing. "
+label define ava_soap 1 "Soap or detergent available" 2 "Soap or detergent not available"
+label values bwh23 ava_soap
+
+label var bwh241 "Never"
+label var bwh242 "After using a sanitation facility (defecation)"
+label var bwh243 "After cleaning a child’s bottom"
+label var bwh244 "Before handling food or preparing food,"
+label var bwh245 "Before feeding a child"
+label var bwh246 "Before eating"
+label var bwh247 "After handling livestock"
+label var bwh248 "Other"
+
+
+label var ws45 "WS45_How do you dispose of stools/diapers of babies."
+label define stool 1 "Throwing in a pit toilet" 2 "Burying in the yard" 3 "Burning" 4 "Throw outside the yard" 5 "Left on the ground" 6 "Non-applicable ( there is no child here)"
+label values ws45 stool
+
+
+//ZREAD//
+label var dm05 "CEI14. Over the past week, has anyone in your home read a book?"
+label var dm06 "CEI15. Over the past week, has a family member helped children with their homework?"
+label var dm07 "CEI16. Over the past week, has a family member read to children?"
+label var dm08 "CEI17. Over the past week, has a family member told children  stories?"
+label var dm10 "CEI19. In the last 12 months, did you attend any school parent meeting?"
+
+label var dm111 "Deployment of more trained teachers"
+label var dm112 "Infrastructural development"
+label var dm113 "Pupil Retention"
+label var dm114 "Teacher Retention"
+label var dm115 "PTA management"
+label var dm116 "Other"
+label var dm1188 "Don’t know or doesn’t remember"
+
+label var dm12 "CEI22. How satisfied are you with the school(s) your children attend (such as teachers, facilities, school results, management, food etc)?"
+label define satis_sch 1 "very satisfied" 2 "somewhat satisfied" 3 "not satisfied" 4 "not sure"
+label values dm12 satis_sch
+
+label var dm13 "CE123. Is there a community reading camp in your area?"
+label var dm14 "CE124.  How many of the children in your household attend community reading camps?"
+label var dm15 "CE125.  In the last 12 months, did you attend any Parents Reading Awareness Workshops (RAWs)"
+label var dm16 "CE126.  How many Parents Reading Awareness Workshops (RAWs) have you attended?" 
+label var dm17 "CE127.  How helpful or useful are lessons from the RWAs to you in helping and supporting any of your children's learning/education process?"
+label var dm18 "CE128. Have you attended any training on 'creation of local reading materials'?"
+label var dm19 "CE129. In the last 12 months, how many 'local reading materials have you created?"
+label var dm20 "CE130. In the last 12 months, did you attend any other education-based sensitisation meeting?"
+label define helpfull 1 "very useful/helpful" 2 "somewhat useful/helpful" 3 "less helpful/useful" 4 "have not practiced much with my children" 5 "have not practiced them yet with my children"
+label values dm17 helpful
+label var dm21 "CE131. How helpful has been the information you gained from the sensitisation meetings?"
+label define info 1 "Very useful" 2 "useful" 3 "less useful" 4 "have not applied it yet"
+label values dm21 info
+
+//RMNCAHN//
+label var wds00a "Is there a child in the household aged 0-23months? Or Household has a pregnant woman?"
+
+//Danger signs//
+la var wds011 "Vaginal bleeding"
+la var wds012 "Fast/Dificult breathing"
+la var wds013 "Fever"
+la var wds014 "Severe abdominal pain"
+la var wds015 "Headache / blurred vision"
+la var wds016 "Convulsions / fits"
+la var wds017 "Foul smelling discharge / fluid from vagina"
+la var wds018 "Baby stops moving"
+la var wds019 "Leaking brownish / greenish fluid from the vagina"
+la var wds0110 "N/A"
+la var wds0111 "Other"
+
+la var wds021 "Heavy bleeding"
+la var wds022 "Loss of consciousness"
+la var wds023 "Placenta not delivered within 30 minutes of delivery"
+la var wds024 " Fever with or without chills"
+la var wds025 "Foul smelling discharge"
+la var wds026 " Convulsions / rigidity"
+la var wds027 "Headache, visual disturbances"
+la var wds028 "No urine output in first 8 hours"
+la var wds029 "Severe abdominal pain"
+la var wds0210 "Other"
+
+la var true1 "Convulsions / fits (rigid, stiff)"
+la var true2 "Fever / sweating"
+la var true3 "Baby unable to feed, poor suckling or feeding"
+la var true4 "Fast / difficult breathing"
+la var true5 "Baby feels cold"
+la var true6 "Baby is born too small / born too early"
+la var true7 "Yellow palms / soles of feet / eyes"
+la var true8 "Swollen abdomen"
+la var true9 "Unconscious"
+la var true10 "Pus or redness of the umbilical stump, eyes or skin"
+la var true11 "Only moves when stimulated, doesn't move even when stimulated"
+la var true12 "No stool after 1 day following birth"
+la var true13 "No urine after 2 days following birth"
+la var true14 "Other"
+
+
+la var wpc01 "WPC01. Did you see anyone for antenatal care during your pregnancy with (name)?"
+
+la var wpc021 "Doctor"
+la var wpc022 "Nurse"
+la var wpc023 "Midwife"
+la var wpc024 "Clinical officer"
+la var wpc025 "EHT"
+la var wpc026 "CDE"
+la var wpc027 "Don’t know/ no response"
+la var wpc028 "Other (specify)"
+
+la var wpc03 "WPC03. How many times did you see him/ her?"
+
+//HIV//
+
+la var wpv01 "WPV01:During any of the antenatal visits for your pregnancy with (name), were you given any information about HIV or the AIDS virus?"
+la var wpv02 "WPV02.I don't want to know the results, but were you tested for HIV as part of your antenatal care?"
+la var wpv03 "WPV03:I don't want to know the results, but did you get the results of the test?"
+la var wpv04 "WPV04:Regardless of the result, all women who are tested are supposed to receive counselling after getting the result."
+
+la var wbe01 "WBE01: Where did you give birth to (name)?"
+label define give_birth_to 1 "Your home" 2 "Another home" 3 "Government hospital" 4 "Government clinic/ Rural health centre" 5 "Government health post" 6 "Private hospital" 7 "Private clinic" 8 "Private maternity home" 9 "Other:"
+lab values wbe01 give_birth_to
+
+la var wbe021 "Doctor"
+la var wbe022 "Nurse/ Midwife"
+la var wbe023 "Auxiliary midwife"
+la var wbe024 "Clinical Officer"
+la var wbe025 "Traditional birth attendant"
+la var wbe026 "Community health worker"
+la var wbe027 "Relative/ Friend"
+la var wbe028 "No one"
+la var wbe029 "Don’t know/No response"
+la var wbe0210 "Other" 
+
+//Postnatal Care//
+la var wpn01 "WPN01. After you gave birth to (name), did anyone check on you or your baby's health during that first week?"
+la def check_on 1 "Doctor" 2 "Nurse/ Midwife" 3 "Clinical officer" 4 "Traditional Birth Attendant" 5 "Community health worker" 6 "Other"
+label values wpn01 check_on
+
+la var wpn02 "WPN02. How long after that delivery did the first check take place?"
+la def long_after 1 "0-12 hours" 2 "13-24 hours" 3 "25-48 hours" 4 "More than 48 hours" 5 "No visit"
+la values wpn02 long_after 
+
+la var wpn03 "WPN03. Who checked on your health at that time?" 
+la def checked_on 1 "Doctor" 2 "Nurse/ Midwife" 3 "Clinical officer" 4 "Traditional Birth Attendant" 5 "Community health worker" 6 "Other"
+la values wpn03 checked_on
+
+la var wpn04 "WPN04. How long after that delivery did the second check take place?"
+la values wpn04 long_after
+la var wpn05 "WPN05. Who checked on your health at that time?" 
+label def check_health 1 "Doctor" 2 "Nurse/ Midwife" 3 "Auxiliary Midwife" 4 "Traditional Birth Attendant" 5 "Community health worker" 6 "Other"
+la values wpn05 check_health
+
+lab var wpn06 "WPN06. Did they also check the baby during this second visit?"
+
+la var wic01 "WIC01. Was (name) dried (wiped) immediately after birth before the placenta was delivered?"
+la var wic02 "WIC02. Was (name) wrapped in a warm cloth or blanket immediately after birth before the placenta was delivered?"
+
+lab var wic031 "Child was held to mother’s torso"
+lab var wic032 "Child’s head was covered"
+lab var wic033 "Nothing was done"
+lab var wic034 "Other"
+
+la var wic041 "Cord was cut with something sharp and clean"
+la var wic042 "Cord was kept dry"
+la var wic043 "Cord was kept clean"
+la var wic044 "Nothing that respondent can recall"
+la var wic045 "Nothing was done"
+la var wic046 "Other"
+
+la var hours "Hours"
+la var days "Days"
+
+la var wic08 "WIC08. In the first three days after delivery, was (NAME) given anything to drink other than breast milk?"
+
+la var wic091 "Milk (other than breast milk)"
+la var wic092 "Plain water"
+la var wic093 "Sugar or glucose water"
+la var wic094 "Gripe water"
+la var wic095 "Sugar-salt-water solution"
+la var wic096 "Fruit juice"
+la var wic097 "Infant formula"
+la var wic098 "Tea/infusions"
+la var wic099 "Coffee"
+la var wic0910 "Honey"
+la var wic0911 "Other" 
+
+label var ic00a "Is there a child in the household aged 0-5 months?"
+//Nutrition and breastfeeding//
+
+la var zbf01 "ZBF01.Has (NAME) ever been breastfed?"
+la var zbf02 "ZBF02. Is (NAME) still being breastfed?"
+
+
+la var zbf03 "ZBF03Did (NAME) drink plain water yesterday, during the day or night?"
+la var zbf04 "ZBF04.Did (NAME) drink infant formula yesterday, during the day or the night?"
+la var zbf05 "ZBF05.How many times did (NAME) drink infant formula?"
+la var zbf06 "ZBF06.Did (NAME) drink milk, such as tinned, powdered or fresh animal milk yesterday, during the day or night?"
+la var zbf07 "ZBF07.How many times did (NAME) drink milk, such as tinned, powdered or fresh animal milk?"
+la var zbf08 "ZBF08.Did (NAME) drink juice or juice drinks yesterday, during the day or night?"
+
+la var zbf09 "ZBF09. Did (NAME) drink soup yesterday, during the day or night?"
+la var zbf10 "ZBF10.Did (NAME) drink or eat vitamin or mineral supplements yesterday, during the day or night?"
+la var zbf11 "ZBF11.Did (NAME) drink ORS (oral rehydration solution) yesterday, during the day or night?"
+la var zbf12 "ZBF12.Did (NAME) drink any other liquids yesterday, during the day or night?"
+la var zbf13 "ZBF13.Did (NAME) drink or eat yogurt yesterday, during the day or night?"
+la var zbf14 "ZBF14.How many times did (NAME) drink or eat yogurt?"
+la var zbf15 "ZBF15. Did (NAME) eat thin porridge yesterday, during the day or night?"
+la var zbf15 "ZBF16. Did (NAME) eat solid or semi-solid (soft, mushy) food yesterday, during the day or night?"
+la var zbf17 "ZBF17. How many times did (NAME) eat solid or semi-solid (soft, mushy) food?"
+la var zbf18 "ZBF18.Yesterday, during the day or night, did (NAME) drink anything from a bottle with a nipple?"
+
+la var snu01 "SNU01. Did you ever breastfeed (name)?"
+la var snu02 "SNU02.Since yesterday, including during the day and night, did (name) receive breast milk?"
+la var snu03 "SNU03.Is (name) still receiving breast milk?"
+la var snu04 "SNU04.How old was (name) when he or she stopped taking breast milk?Record number of months. If respondent doesn't know, write 888"
+la var snu05 "SNU05.Did (name) eat any solid, semi-solid or soft foods yesterday, during the day or night?"
+la var snu06 "SNU06.How many times did (name) have a meal yesterday, during the day or night?"
+la var snu07 "SNU07.How many times did (name) have a snack yesterday, during the day or night?"
+la var snu08 "SNU08.How many times did (NAME) drink infant formula yesterday, during the day or night?"
+la var snu09 "SNU09. How many times did (NAME) drink milk, such as tinned, powdered or fresh animal milk yesterday during the day or night?Write number of times"
+
+la var snu10 "SNU10.Since this time yesterday (during the day or the night), did (NAME) eat any grains?"
+la var snu11 "SNU11.Was this grain, root or tuber commercially fortified?"
+la var snu12 "SNU12.Since this time yesterday (during the day or night) did (NAME) eat any orange or yellow coloured fruits or vegetables"
+la var snu13 "SNU13. Since this time yesterday (during the day or night) did (NAME) eat any other fruits or vegetables?"
+la var snu14 "SNU14.Since this time yesterday (during the day or night) did (NAME) eat any meats, fish or poultry, including organs"
+la var snu15 "SNU15.Since this time yesterday (during the day or night) did (NAME) eat any Insects (e.g. spiders, grasshoppers, caterpillars)?"
+la var snu16 "SNU16. Since this time yesterday (during the day or night) did (NAME) eat any eggs?"
+la var snu17 "SNU17. Since this time yesterday (during the day or night) did (NAME) eat any legumes or nuts?"
+la var snu18 "SNU18. Since this time yesterday (during the day or night) did (NAME) eat any dairy products for example, milk, yogurt or cheese?"
+la var snu19 "SNU19. Since this time yesterday (during the day or night) did (NAME) eat any [BRAND NAME OF COMMERCIALLY FORTIFIED BABY FOOD, E.G., Cerelac]?"
+
+//Treated nets//
+la var hit01 "HIT01. Did all the children 0-59 months old in the household sleep under a net last night?"
+la var hit02 "HIT02. Are all the nets children sleep under LLIN?"
+la var hit03 "HIT03. Since you got the nets, have you ever soaked or dipped them in liquid to kill or repel mosquitoes?"
+
+la def sleep_under 1 "Yes" 2 "No" 3 "Dont have"
+label values hit01 sleep_under
+la define LLIN 1 "Yes" 2 "No" 3 "Some are LLIN while some are not" 4 "Don’t know"
+la values hit02 LLIN
+
+//This section is for Growth Monitoring & Promotion Sessions//
+
+la var zbf19 "ZBF19. Have you ever taken (NAME) to Growth Monitoring and promotion sessions (ku chipimo)?"
+la var zbf20 "ZBF20.When was the last time you took (NAME) to growth monitoring and promotion sessions?"
+la var zbf21 "ZBF21.Does (name) have a growth card? May I see it?"
+la define last_time_took 1 "Within current month" 2 "Within previous month" 3 "2 months previous" 4 "3 months previous" 5 "4 months previous" 6 "6 months previous" 88 "Don’t Know/No response"
+la values zbf20 last_time_took
+la def growthcard 1 "Child has growth card, interviewer able to review" 2 "Child has growth card, card unavailable during interview (If the growth card is unavailable, section is finished)" 3 "Child has growth card, interviewer was not given permission to see card (If permission was not given to see growth card, section is finished)" 4 "Child does not have growth card (If child does not have growth card, section is finished)"
+la values zbf21 growthcard
+
+
+
+//Illness prevention and treatment//
+label variable zdi01 "ZDI01. In the last two weeks, has (NAME) had diarrhoea?"
+la var zdi02 "ZDI02. I would like to know how much (NAME) was given to drink during the diarrhoea, including breast milk." 
+la var zdi03 "ZDI03. I would like to know how much (NAME) was given to eat during the diarrhoea, was he/she given less than usual to eat,"
+la var zdi04 "ZDI04. During the episode of diarrhoea, was (NAME) given to drink a fluid made from a special packet called"
+la var zdi05 "ZDI05. During the episode of diarrhoea, was (NAME) given to drink a pre-packaged ORS fluid for diarrhoea?"
+la var zdi06 "ZDI06. *During the episode of diarrhoea, was (NAME) given to drink a government recommended homemade fluid X? "
+la var zdi07 "ZDI07: Was anything (else) given to treat the diarrhoea?"
+
+la var zdi081 "Pill or Syrup: Zinc"
+la var zdi082 "Pill or Syrup: Antibiotic"
+la var zdi083 "Pill or Syrup: Antimotility"
+la var zdi084 "Pill or Syrup: Other (not antibiotic, zinc or antimotility)"
+la var zdi085 "Injection: Antibiotic"
+la var zdi086 "Unknown Pill or Syrup"
+la var zdi087 "Injection: Non-antibiotic"
+la var zdi088 "Unknown Injection"
+la var zdi089 "Intravenous"
+la var zdi0810 "Home remedy/ Herbal medicine"
+la var zdi0811 "Other"
+
+//Illness Prevention and Treatment: ARI//
+
+la var zar01 "ZAR01. At any time in the last two weeks, has (NAME) had an illness with a cough?"
+la var zar02 "ZAR02. When (NAME) had an illness with a cough, did he/she breathe faster than usual with short."
+la var zar03 "ZAR03. Was the fast or difficult breathing due to a problem in the chest or a blocked or runny nose?"
+la var zar04 "ZAR04.I would like to know how much (NAME) was given to drink during the illness with cough, including breast milk."
+la var zar05 "ZAR05. I would like to know how much (NAME) was given to eat during the illness with cough, was he/she given less than usual to eat"
+la var zar06 "ZAR06. Did you seek any advice or treatment for the illness from any source?"
+
+la define diff_breat 1 "Problem in the chest" 2 "Blocked or runny nose" 88 "Don't Know/No response"
+la values zar03 diff_breat
+
+la define illness_cough 1 "Nothing to drink" 2 "Much less" 3 "Somewhat less" 4 "About the same" 5 "More" 88 "Don’t Know/No response"
+la values zar04 illness_cough
+
+label define eatduring 1 "Never gave food" 2 "Stopped food" 3 "Much less" 4 "Somewhat less" 5 "About the same" 6 "More" 88 "Don't Know"
+la values zar05 eatduring
+
+la var zar071 "Public Sector: Government hospital"
+la var zar072 "Public Sector: Government health centre"
+la var zar073 "Public Sector: Village health worker/ Community Health Worker"
+la var zar074 "Public Sector: Mobile outreach/ clinic"
+la var zar075 "Private Medical Sector: Private hospital/ clinic"
+la var zar076 "Private Medical Sector: Private physician"
+la var zar077 "Private Medical Sector: Private pharmacy"
+la var zar078 "Private Medical Sector: Mobile clinic"
+la var zar079 "Relative/ Friend"
+la var zar0710 "Shop"
+la var zar0711 "Traditional Practitioner"
+la var zar0712 "Other"
+
+la var zar09 "ZAR09:Was (NAME) given any medicine to treat this illness?"
+
+la var zar101 "Antibiotic: Pill/ Syrup"
+la var zar102 "Antibiotic: Injection"
+la var zar103 "Anti-malarials"
+la var zar104 "Paracetamol/ Panadol/ Acetaminophen"
+la var zar105 "Aspirin"
+la var zar106 "Ibuprofen"
+la var zar107 "Don't Know/No response"
+la var zar108 "Other"
+
+//Illness Prevention and Treatment: Malaria//
+la var zma01 "ZMA01. At any time in the last two weeks, has (name) been ill with a fever?"
+la var zma02 "ZMA02. I would like to know how much (NAME) was given to drink during the illness with fever, including breast milk. Was he/she given"
+la var zma03 "ZMA03.I would like to know how much (NAME) was given to eat during the illness with fever, was he/she given less than usual to eat"
+la var zma04 "ZMA04.At any time during the illness, did (NAME) have blood taken from his/ her finger or heel for testing?"
+la var zma05 "ZMA05. Did you seek any advice or treatment for the illness from any source?"
+la var zma06 "ZMA06. From where did you seek advice or treatment?"
+
+la define ill_fever 1 "Nothing to drink" 2 "Much less" 3 "Somewhat less" 4 "About the same" 5 "More" 88 "Don’t Know/No response"
+la values zma02 ill_fever
+la define fever_eat 1 "Never gave food" 2 "Stopped food" 3 "Much less" 4 "Somewhat less" 5 "About the same" 6 "More" 88 "Don't Know/No response"
+la values zma03 fever_eat
+
+la define seek_advice 1 "Public Sector: Government hospital" 2 "Public Sector: Government health centre" 3 "Public Sector: Village health worker" 4 "Public Sector: Mobile outreach/ clinic" 5 "Private hospital/ clinic" 6 "Private Medical Sector: Private physician" 7 "Private Medical Sector: Private pharmacy" 8 "Private Medical Sector: Mobile clinic" 9 "Relative/ Friend" 10 "Shop" 11 "Traditional Practitioner" 12 "Other"
+la values zma06 seek_advice
+
+la var zma07 "ZMA07. Was (NAME) given any medicine to treat the fever or malaria from the health care provider?"
+
+la var zma08 "ZMA08. What medicine was (name) given?"
+
+la define medicine1 1 "Anti-malarials: Sp/ Fansidar" 2 "Anti-malarials: Chloroquine" 3 "Anti-malarials: Amodiaquine" 4 "Anti-malarials: Quninine" 5 "Anti-malarials: Combination with Artemisinin (ACT)" 6 "Anti-malarials: Country-specific CBD anti-malarial" 7 "Antibiotic Drugs: Pill/ Syrup" 8 "Antibiotic Drugs: Injection" 9 "Paracetamol/ Panadol/ Acetaminophen" 10 "Aspirin" 11 "Ibuprofen" 12 "Don't Know/No response" 13 "Other"
+la values zma08 medicine1
+
+la var zma10 "ZMA10.How long after the fever started did (NAME) first take (name of anti-malarial from ZMA08)"
+la define ant_mala 1 "Same day" 2 "Next day" 3 "2 days after the fever" 4 "3 days after the fever" 5 "4 or more days after the fever" 6 "Child did not take any anti-malarials" 88 "Don't Know/No response"
+la values zma10 ant_mala
+
+//DPT//
+label variable dpt01a"Does (name) have an Under-five card? May I see it?"
+label variable dpt01b"Interviewer: If unable to record information from card, tick appropriate box below and skip corresponding question below. (Interviewers may be unable to record information either because it is absent or because it is illegible)"
+label variable dpt02"How many DPT vaccinations are recorded on the card?"
+label variable dpt03"Is there a Measles or MMR vaccination recorded on the card?"
+label variable dpt04"Has (name) ever received a DPT vaccination – that is, an injection in the thigh or buttocks – to prevent him/her from getting three different infections called tetanus, whooping cough, and diphtheria?"
+label variable dpt04a"How many times was a DPT vaccine received?"
+label variable dpt05"Has (name) ever received a measles vaccination – that is, an injection in the upper arm?"
+label define under5_card 1 "Child has under five card, interviewer observed/ reviewed" 2 "Child has under five card, but card was not available for interviewer observation/ review" 3 "Child has a under-five card, but permission to see it was refused" 4 "Child does not have an under five card"
+label define unable_to_see_card 1 "Unable to record all DPT vaccination information" 2 "Unable to record measles or MMR vaccination information" 3 "Unable to record Vitamin A information"
+label values dpt01a under5_card
+label values dpt01b unable_to_see_card
+la value dpt03 yes_no
+
+//CESP//
+la var zsa01 "ZSA.01 Does this household have one or more children registered in sponsorship?"
+la var zsa02 "ZSA.02 Child Sponsorship is only for sponsored children and has nothing to do with non-sponsored children."
+la var zsa03 "ZSA.03 Child Sponsorship practiced here has nothing to do with community development"
+la var zsa04 "ZSA.04 Child Sponsorship divides the community rather than uniting the community"
+la var zsa05 "ZSA.05 In the last 12 months, can you think of an example of an idea that one of your children shared with you that you listened to and put the idea into practice?"
+
+la var zsa07 "ZSA.07 If yes, whose idea was this? Was it a son or daughter"
+la var zsa08 "ZSA.08 How old is the child who shared this idea?"
+la var zsa09 "ZSA.09 Have you used any public child protection services (police, social welfare, psychosocial services, legal aid, hotline)"
+la define son_dau 1 "Son" 2 "Daughter"
+la values zsa07 son_dau
+la define oldchild 1 "6-11 years" 2 "12-18 years" 3 "Other"
+label values zsa08 oldchild
+
+la var zsa11 "ZSA.11 The service was easily accessible (accessibility)"
+la var zsa12 "ZSA.12 The expenses incurred in accessing the service were legal and affordable (affordability)"
+la var zsa13 "ZSA.13 The service was delivered in a private and professional manner (Effective delivery of service)"
+la var zsa14 "ZSA.14 The amount of time to access and obtain the service was reasonable (Timeliness)"
+la var zsa15 "ZSA.15 The service was child-friendly"
+la var zsa16 "ZSA.16 Overall, how satisfied or dissatisfied were you with the quality of the child protection services you received?"
+la define agree_disagree 1 "Strongly Agree" 2 "Agree" 3 "Disagree" 4 "Strongly Disagree" 5 "Don’t know/does not apply"
+la values zsa11 zsa12 zsa13 zsa14 zsa15 zsa16 agree_disagree
+
+la var zsa17 "ZSA.17 Do you believe that in order to bring up, raise, or educate a child properly, the child should be physically punished?"
+
+la var zsa18a "ZSA.18a If she goes without telling him"
+la var zsa18b "ZSA.18b She neglects the children"
+la var zsa18c "ZSA.18c If argues with him"
+la var zsa18e "ZSA.18e If she refuses to have sex with him"
+la var zsa18f "ZSA.18f If she burns the food"
+
+la var zsa19a "ZSA.19a There are times when a woman deserves to be beaten"
+la var zsa19b "ZSA.19b A woman should tolerate violence to keep her family together"
+la var zsa19c "ZSA.19c A man using violence against his wife is a private matter that shouldn't be discussed outside the couple"
+la var zsa19d "ZSA.19d Men need sex more than women do"
+la var zsa19e "ZSA.19e A woman who has sex before she marries does not deserve respect"
+la var zsa19f "ZSA.19f It is a woman's responsibility to avoid getting pregnant"
+la var zsa19g "ZSA.19g Only when a woman has a child is she a real woman"
+la var zsa19h "ZSA.19h A woman's role is taking care of her home and family"
+la var zsa19i "ZSA.19i A man should have the final word about decisions in his home"
+la var zsa19j "ZSA.19j A woman should obey her husband in all things"
+la define gem 1 "Agree" 2 "Partially Agree" 3 "Disagree"
+la values zsa19a zsa19b zsa19c zsa19d zsa19e zsa19f zsa19g zsa19h zsa19i zsa19j gem
+
+la var htp11 "Early marriages"
+la var htp12 "Sexual cleansing"
+la var htp13 "Harmful Initiation teachings(i.e,promoting early sex debut)"
+la var htp14 "Child Labor(e.g. Cattle heading instead of going to school, employing minors)"
+la var htp15 "Harmful Marriage teachings(i.e., sex enhancers.GBV)"
+la var htp16 "None"
+la var htp17 "Other Specify" 
+
+la var htp3 "Is there a social traditional practice that you believed but recently you stopped believing in?"
+
+la var htp41 "Early marriages"
+la var htp42 "Sexual cleansing"
+la var htp43 "Harmful Initiation teachings(i.e,promoting early sex debut)"
+la var htp44 "Child Labor(e.g. Cattle heading instead of going to school, employing minors)"
+la var htp45 "Harmful Marriage teachings(i.e., sex enhancers.GBV)"
+la var htp46 "None"
+la var htp47 "Other Specify" 
+
+la var zsa21 "ZSA.21 This community is able to tackle the most difficult situations because we have the same goals."
+la var zsa22 "ZSA.22 When our community undertakes activities to improve child well-being, I know that those assigned the task will work hard until it is completed successfully."
+la var zsa23 "ZSA.23 People in this community work well together to improve the well-being of all children, not just those within their own family."
+la var zsa24 "ZSA.24 The activities that are being implemented to improve the well-being of children are the most relevant and important activities"
+la var zsa25 "ZSA.25 People in this community readily help each other in times of need."
+la var zsa26 "ZSA.26 People in this community tend to trust one another"
+la var zsa27 "ZSA.27 The members of this community are accepted by others whatever their background"
+la var zsa28 "ZSA.28 If I needed help other people in the community would help me"
+la var zsa29 "ZSA.29 If somebody found something valuable I had lost they would probably return it to me."
+la var zsa30 "ZSA.30 If there was a community meeting to discuss local issues I would attend it."
+la var zsa31 "ZSA.31 I will be able to achieve most of the goals that I have set for myself"
+la var zsa32 "ZSA.32 When facing difficult tasks, I am certain that I will accomplish them."
+la var zsa33 "ZSA.33 In general, I think that I can obtain outcomes that are important to me"
+la var zsa34 "ZSA.34 I believe I can succeed at most any endeavor to which I set my mind"
+la var zsa35 "ZSA.35 I will be able to successfully overcome many challenges."
+la var zsa36 "ZSA.36 I am confident that I can perform effectively on many different tasks"
+la var zsa37 "ZSA.37 Compared to other people, I can do most tasks very well."
+la var zsa38 "ZSA.38 Even when things are tough, I can perform quite well."
+label define strongagree 1 "Strongly agree" 2 "Agree" 3 "Neither agree or disagree" 4 "Disagree" 5 "Strongly disagree"
+la values zsa21 zsa22 zsa23 zsa24 zsa25 zsa26 zsa27 zsa28 zsa29 zsa30 zsa31 zsa32 zsa33 zsa34 zsa35 zsa36 zsa37 zsa38 strongagree
+
+la var zsa41 "ZSA.41 After reporting, is there any action taken?"
+la var zsa42 "ZSA.42 Are your decision making in matters of life influenced on biblical values"
+
+la var zsa43 "ZSA.43 Which of the following values influence your decision making?"
+la define influence 1 "Steward of God’s resources" 2 "Equality of Male and Female" 3 "Peace and reconciliation" 4 "Advocacy for the oppressed" 5 "Other (Specify)"
+la values zsa41 influence
+
+la var zsa44 "ZSA.44 Does any of your children attend any club? Or participate in any children's groups"
+la var zsa45 "ZSA.45 How many of your children 6-18 years old participate regularly in any children’s clubs?"
+la var zsa46 "ZSA.46 Do you have a children's council in this area?"
+
+la var zsa47 "ZSA.47 If Yes, how often do they meet?"
+la var zsa48 "ZSA.48 Who is in these groups?"
+la var zsa49 "ZSA.49 What topics are discussed at the meeting?"
+
+la define often_meet 1 "Daily" 2 "Weekly" 3 "Bi-monthly" 4 "Monthly" 5 "Four times in a year" 6 "Two times in a year" 7 "Once every year"
+la values zsa47 often_meet
+
+la define groups 1 "Children only" 2 "Adults only" 3 "Both children and adults"
+la values zsa48 groups
+
+la define topics 1 "Capacity building" 2 "Advancing the Christian Faith" 3 "Recreation/Moral" 4 "Hospitality" 5 "Role Models" 6 "Fundraising" 7 "Other"
+la values zsa49 topics
+
+label values zsa01 zsa02 zsa03 zsa04 zsa05 fies1 fies2 fies3 fies4 fies5 fies6 fies7 fies8 ynd
+label values zsa44 zsa46 zsa41 zsa42 htp3 zsa18a zsa18b zsa18c zsa18e zsa18f zsa17 zsa09 zma07 zma01 zma04 zma05 zar09 zar01 zar02 zar06 zbf19 hit03 snu10 snu11 snu12 snu13 snu14 snu15 snu16 snu17 snu18 snu19 snu01 snu02 snu03 snu05 zbf01 zbf09 zbf10 zbf11 zbf12 zbf13 zbf15 zbf16 zbf18 zbf02 ic00a wic08 wpn06 wic01 wic02 wpv01 wpv02 wpv03 wpv04 wpc03 wpc01 wds00a dm05 dm06 dm07 dm08 dm10 bws18 bws10 bws11 bws12 bws04 bws06 gne01 fdd01 fdd02 fdd03 fdd04 fdd05 fdd06 fdd07 fdd08 fdd09 fdd10 fdd11 fdd12 c01 hhe04 ecb03 sfi5 yes_no_dontk
+label values htp11 htp12 htp13 htp14 htp15 htp16 htp17 zar101 zar102 zar103 zar104 zar105 zar106 zar107 zar108 zar071 zar072 zar073 zar074 zar075 zar076 zar077 zar078 zar079 zar0710 zar0711 zar0712 zdi081 zdi082 zdi083 zdi084 zdi085 zdi086 zdi087 zdi088 zdi089 zdi0810 zdi0811 wic091 wic092 wic093 wic094 wic095 wic096 wic097 wic098 wic099 wic0910 wic0911 wic041 wic042 wic043 wic044 wic045 wic046 wic031 wic032 wic033 wic034 wbe021 wbe022 wbe023 wbe024 wbe025 wbe026 wbe027 wbe028 wbe029 wbe0210 wpc021 wpc022 wpc023 wpc024 wpc025 wpc026 wpc027 wpc028 true1 true2 true3 true4 true5 true6 true7 true8 true9 true10 true11 true12 true13 true14 wds021 wds022 wds023 wds024 wds025 wds026 wds027 wds028 wds029 wds0210 wds011 wds012 wds013 wds014 wds015 wds016 wds017 wds018 wds019 wds0110 wds0111 dm13 dm15 dm18 dm20 dm111 dm112 dm113 dm114 dm115 dm116 dm1188 bwh241 bwh242 bwh243 bwh244 bwh245 bwh246 bwh247 bwh248 bws081 bws082 bws083 bws084 bws091 bws092 bws093 bws094 bws095 bws096 bws0977 ws051 ws052 ws053 ws054 ws055 ws056 ws057 ws058 note111 note112 note113 note114 note115 note116 note117 note118 note119 note1110 gne021 gne022 gne023 gne024 ffs021 ffs022 ffs023 ffs024 ffs025 ffs026 ffs027 ffs028 ffs029 ffs0210 ffs0211 ffs0212 sfi29 sfi30 sfi26 sfi21 hhe061 hhe062 hhe063 hhe064 hhe065 hhe066 hhe067 sfi121 sfi122 sfi123 sfi124 sfi125 sfi126 sfi127 sfi128 sfi91 sfi92 sfi93 sfi94 sfi95 sfi96 sfi31 sfi32 sfi33 sfi34 sfi35 sfi11 sfi12 sfi13 sfi14 sfi15 hhe051 hhe052 hhe053 hhe054 hhe055 hhe056 hhe057 hhe058 hhe059 hhe0510 hhe0511 hhe0512 hhe0513 ecb011 ecb012 ecb013 ecb014 ecb015 ecb016 ecb017 yes_no
+
+
+
+
+
+/////////END OF CODING/////////////
+
+//Assigning individual weights (number interviewed divided by registered HHs//
+gen Indv_wei = 47.2574712643678
+//Generating cluster variable containing the numbers of HHs interviewd in each AP//
+gen Cluster =435   
+label variable Indv_wei "Individual weight"
+label variable Cluster "Cluster AP"
+
+//Data analysis of indicators//
+//Since the sample design involves stratification, then svy commands must be used to get the correct standard errors.
+svyset Cluster [pweight= Indv_wei ], strata( Cluster )
+//iWASH
+//Proportion of households using an improved drinking water source 
+//generating variable for improved water source
+gen bws01_n =1 if bws01==1| bws01==2| bws01==3| bws01==4| bws01==5| bws01==6| bws01==8| bws01==11| bws01==13|bws01==10
+replace bws01_n=0 if bws01_n==.
+la var bws01_n "Improved water source"
+tab bws01_n
+//Generating a variable for time below 30 minutes
+
+gen bws03_time_n= 1 if bws03_time<=30
+replace bws03_time_n=0 if bws03_time_n==.
+la var bws03_time_n "Time 30 minutes and below"
+
+tab bws03
+
+//Proportion of HHs with using improved sources regardless of the distance/time=91.3%
+//Proportion of households using a basic drinking water facility=84.4
+svy:tab bws01_n bws03_time_n
+
+//Proportion of households using unimproved drinking water who use an appropriate treatment method=31.6%
+svy:tab bws04 bws01_n if bws01_n ==0
+
+//Proportion of households using improved sanitation facilities (for defecation)=29.6%
+tab bws15
+
+//Proportion of households practicing open defecation=5.5%
+tab bws15
+//Proportion of households with a designated place for handwashing where water and soap are present=33/435 (7.6%)
+//generate a variable for desingnated place of hand washing with water and soap out of entire population
+gen bwh23_n=1 if bwh23==1
+replace bwh23_n=0 if bwh23_n==.
+tab bwh23_n
+
+//Proportion of parents or caregivers with appropriate hand-washing behavior=26.8%**
+//Generating a variable to determine those who washed hands the last 24 hours
+gen wash_hands= bwh242+ bwh243+ bwh244+ bwh245+ bwh246+ bwh247
+svy:tab wash_hands
+
+//Proportion of households using safely managed drinking water services=8.3%
+gen safe_managed=1 if bws01b==1| bws01b==2
+gen piped_source=1 if bws01==1| bws01==2| bws01==3| bws01==4| bws01==5
+tab safe_managed piped_source
+replace safe_managed=1 if safe_managed==1 &  piped_source==1
+replace safe_managed=0 if safe_managed==.
+replace piped_source=0 if piped_source==.
+replace safe_managed=1 if safe_managed==1 &  piped_source==1
+replace safe_managed=2 if (safe_managed +  piped_source)==2
+replace safe_managed=0 if safe_managed==1
+replace safe_managed=1 if safe_managed==2
+replace safe_managed=1 if safe_managed==1 & bws02==1
+tab safe_managed
+gen water_ava=1 if bws02==1
+replace water_ava=0 if water_ava==.
+gen watr_sfe= water_ava+ safe_managed
+tab watr_sfe
+replace watr_sfe=0 if watr_sfe==1
+replace watr_sfe=1 if watr_sfe==2
+svy:tab watr_sfe
+//Proportion of households with children 0-23 months whose stools are hygienically disposed=99/115=86.1%
+**Cross tabulations of households with children 0-23 months with those who dispose off the stool**
+svy:tab ws45 wds00a if wds00a==1
+
+//EL&R//
+//Proportion of households with the means to save money=21.2%
+svy:tab ecb03
+//Saved money with following grroups in the last 12 months
+svy:tab sfi11 if ecb03==1
+svy:tab sfi12 if ecb03==1
+svy:tab sfi13 if ecb03==1
+svy:tab sfi14 if ecb03==1
+svy:tab sfi15 if ecb03==1
+
+//Proportion of households who report having access to any source of credit
+//Percentage saved
+svy:tab sfi17 if ecb03==1
+//Where the money was saved
+svy:tab sfi18 if ecb03==1
+
+//Proportion of households who report having access to sufficient credit=5%
+svy:tab ecb02
+
+//Proportion of parents or caregivers/households who report having sufficient access to credit
+svy: tab ecb011
+svy: tab ecb012
+svy: tab ecb013
+svy: tab ecb014
+//Generating variable to determine at least 3 sources of borrowing
+gen borr_mon= ecb011+ ecb012+ ecb013+ ecb014
+svy: tab borr_mon
+replace borr_mon = 0 if  borr_mon <3
+replace borr_mon=1 if borr_mon>=3
+//Recoding variable for accessing credit when needed
+replace ecb02=1 if ecb02==2|ecb02==1
+replace ecb02=0 if ecb02>1
+//Calculating sufficient access to credit
+svy: tab borr_mon ecb02
+//Generating a variable for sufficient access to credit
+gen acc_all=1 if borr_mon==1 & ecb02==1
+replace acc_all=0 if acc_all==.
+svy:tab acc_all
+
+//Percentage of adults (15 years and older) with an account at a bank or other financial institution or using mobile money services=32.5%
+svy:tab sfi5
+//types of accounts 12.8% bank /87.2% momoney
+svy:tab not
+
+//Proportion of entrepreneurs with access to "formal" financial services=34.0%
+**Formal financial services include credit, savings and insurance products offered by a registered financial institution (i.e. not local money lenders and not savings groups**
+gen mob_bank=1 if sfi5==1
+replace mob_bank=0 if sfi5==2
+gen formal_fservice = sfi14+sfi15+sfi13+mob_bank
+replace formal_fservice=1 if formal_fservice>1
+svy:tab formal_fservice
+//Break down of formal services
+tab sfi14
+tab sfi15
+tab sfi13
+tab sfi5
+
+//Proportion of households with sufficient diet diversity as measured by the Household Dietary Diversity Score (HDDS) =52.9%
+//Generating HDDS variable; we start with replacing the 88 opition (i dont know) with zero
+replace fdd01=0 if fdd01==3|fdd01==2
+replace fdd02=0 if fdd02==3|fdd02==2
+replace fdd03=0 if fdd03==3|fdd03==2
+replace fdd04=0 if fdd04==3|fdd04==2
+replace fdd05=0 if fdd05==3|fdd05==2
+replace fdd06=0 if fdd06==3|fdd06==2
+replace fdd07=0 if fdd07==3|fdd07==2
+replace fdd08=0 if fdd08==3|fdd08==2
+replace fdd09=0 if fdd09==3|fdd09==2
+replace fdd10=0 if fdd10==3|fdd10==2
+replace fdd11=0 if fdd11==3|fdd11==2
+replace fdd12=0 if fdd12==3|fdd12==2
+gen suff_diet = fdd01+ fdd02+ fdd03+ fdd04+ fdd05+ fdd06+ fdd07+ fdd08+ fdd09+ fdd10+ fdd11+ fdd12
+//generating HDDS variable
+hist suff_diet, normal
+gen suff_diet_over_4=1 if suff_diet>3 & suff_diet<.
+replace suff_diet_over_4=0 if suff_diet_over_4==.
+svy: tab suff_diet_over_4 
+
+//Proportion of households with adequate food frequency=69.9%
+//Generating a variable by using the average of both adults and children
+gen num_of_meals=( fmf01 + fmf02 )/2
+replace num_of_meals=0 if num_of_meals<2
+replace num_of_meals=1 if num_of_meals>=2
+svy:tab num_of_meals
+
+//Proportion of households vulnerable to deprivation=10.6%
+//generate a variable for: 1.	The household has sold assets in the last three months to ‘3=pay daily expenses’ or ‘4=buy food for household’.
+
+gen asset_sale =1 if hhe01==1
+replace asset_sale=0 if asset_sale==.
+gen main_reas=1 if hhe03==3|hhe03==4
+replace main_reas=0 if main_reas==.
+**The variable for sale of assets and buying food and daily expenses**
+gen assetsale_reason=main_reas+asset_sale
+replace assetsale_reason=0 if assetsale_reason==1
+replace assetsale_reason=1 if assetsale_reason==2
+//Generate a variable for:2.	A member of the household borrowed money in the last three months and the main reason was to ‘1=buy food’.
+gen borr_3mth=1 if hhe04==1
+replace borr_3mth=0 if borr_3mth==.
+gen borr_buyfood= hhe051+borr_3mth
+replace borr_buyfood=0 if borr_buyfood<2
+replace borr_buyfood=1 if borr_buyfood==2
+replace borr_buyfood=0 if borr_buyfood==.
+**The variable for borrowing and buy food**
+
+//Generating a variable for :3.	The household met daily food needs using coping strategies for 2 or more months in the last 12 months (answers 3, 4 or 5). 
+
+//Proportion of vulnerable households that received external economic support=41.4%
+
+gen econ_assist= hhe061+ hhe062+ hhe063+ hhe064+ hhe065+ hhe066
+
+tab econ_assist
+
+
+//Proportion of women who report being involved in decisions on how to spend their income in the last three months//:77.4%
+
+//Generating variable on decision making
+gen dec1= ewc01 if ewc01!=9
+gen dec2= ewc02 if ewc02!=9
+gen dec3= ewc03 if ewc03!=9
+gen dec4= ewc04 if ewc04!=9
+gen dec5= ewc05 if ewc05!=9
+gen dec6= ewc06 if ewc06!=9
+gen dec7= ewc07 if ewc07!=9
+gen dec8= ewc08 if ewc08!=9
+gen dec9= ewc09 if ewc09!=9
+gen dec10= ewc10 if ewc10!=9
+
+
+//Recoding the variableto 1 positive and 0 negative response and excluding households not involved in the activity
+replace dec1=1 if dec1==3 | dec1==4 | dec1==5 | dec1==7
+replace dec1=0 if dec1>1 & dec1<.
+replace dec2=1 if dec2==3 | dec2==4 | dec2==5 | dec2==7
+replace dec2=0 if dec2>1 & dec2<.
+replace dec3=1 if dec3==3 | dec3==4 | dec3==5 | dec3==7
+replace dec3=0 if dec3>1 & dec3<.
+replace dec4=1 if dec4==3 | dec4==4 | dec4==5 | dec4==7
+replace dec4=0 if dec4>1 & dec4<.
+replace dec5=1 if dec5==3 | dec5==4 | dec5==5 | dec5==7
+replace dec5=0 if dec5>1 & dec5<.
+replace dec6=1 if dec6==3 | dec6==4 | dec6==5 | dec6==7
+replace dec6=0 if dec6>1 & dec6<.
+replace dec7=1 if dec7==3 | dec7==4 | dec7==5 | dec7==7
+replace dec7=0 if dec7>1 & dec7<.
+replace dec8=1 if dec8==3 | dec8==4 | dec8==5 | dec8==7
+replace dec8=0 if dec8>1 & dec8<.
+replace dec9=1 if dec9==3 | dec9==4 | dec9==5 | dec9==7
+replace dec9=0 if dec9>1 & dec9<.
+replace dec10=1 if dec10==3 | dec10==4 | dec10==5 | dec10==7
+replace dec10=0 if dec10>1 & dec10<.
+//Generating the decision making variable by summing up and dividing by 11 the number of question
+gen deci_mak= (dec10+ dec9+ dec8+ dec7+ dec6+ dec5+ dec4+ dec3+ dec2+ dec1)/11 if sex==2
+replace deci_mak=1 if deci_mak>0.66 & deci_mak<.
+replace deci_mak=0 if deci_mak<0.67
+svy:tab  deci_mak
+
+//Proportion of households with one or more ‘hungry months’ in the previous 12 months=80.4%
+replace ffs01=0 if ffs01==2
+tab ffs01
+* hunger months
+tab ffs01 ffs021 if ffs01 == 1
+tab ffs01 ffs022 if ffs01 == 1
+tab ffs01 ffs023 if ffs01 == 1
+tab ffs01 ffs024 if ffs01 == 1
+tab ffs01 ffs025 if ffs01 == 1
+tab ffs01 ffs026 if ffs01 == 1
+tab ffs01 ffs027 if ffs01 == 1
+tab ffs01 ffs028 if ffs01 == 1
+tab ffs01 ffs029 if ffs01 == 1
+tab ffs01 ffs0210 if ffs01 == 1
+tab ffs01 ffs0211 if ffs01 == 1
+tab ffs01 ffs0212 if ffs01 == 1
+
+//Indicator: Proportion of parents/caregivers able to provide well for their children=17.0%
+//Generating a variable that satisfies a condition that all children were provided with clothes, shoes and blankets without any assistance this should equal to 3
+gen prov_cloth =1 if hbn01==1
+gen prov_shoe=1 if hbn02==1
+gen prov_blank=1 if hbn03==1
+replace prov_cloth=0 if prov_cloth==.
+replace prov_shoe =0 if prov_shoe ==.
+replace prov_blank =0 if prov_blank ==.
+gen prov_items= prov_cloth+ prov_shoe+ prov_blank
+label variable prov_cloth "Provide clothes without assistance"
+label variable prov_shoe "Provide shoes without assistance"
+label variable prov_blank "Provide blanket without asistance"
+label variable prov_items "Provide all 3 items without assistance"
+tab prov_items 
+
+//Indicator: Proportion of population living below the national poverty line
+//Generating PPI1 variable from the total number of people per household variable
+replace hppo1=5 if hppo1 !=5
+gen ppi1=10 if hppo1==5  
+
+//Genarating PPI variable using the index scores
+//PPI2
+
+//PPI2
+gen ppi_2=0 if hppo2==1
+replace ppi_2=8 if hppo2==2
+replace ppi_2=17 if hppo2==3
+replace ppi_2=0 if ppi_2==.
+
+//PPI3
+gen ppi_3=0 if hppo3==1
+replace ppi_3=3 if hppo3==2
+replace ppi_3=6 if hppo3==3
+replace ppi_3=0 if ppi_3==.
+
+//PPI4
+gen ppi_4=0 if hppo4==0
+replace ppi_4=12 if hppo4==1
+replace ppi_4=0 if ppi_4==.
+//PPI5
+gen ppi_5=0 if hppo5==0
+replace ppi_5=7 if hppo5==1
+replace ppi_5=0 if ppi_5==.
+//PPI6
+gen ppi_6=0 if hppo6==0
+replace ppi_6=8 if hppo6==1
+replace ppi_6=0 if ppi_6==.
+
+//PPI7
+gen ppi_7=0 if hppo7==0
+replace ppi_7=10 if hppo7==1
+replace ppi_7=0 if ppi_7==.
+
+//PPI8
+gen ppi_8=0 if hppo8==1
+replace ppi_8=8 if hppo8==2
+replace ppi_8=6 if hppo8==3
+replace ppi_8=0 if ppi_8==.
+
+//PPI9
+gen ppi_9=0 if hppo9==0
+replace ppi_9=8 if hppo9==1
+replace ppi_9=0 if ppi_9==.
+//PPI10
+gen ppi_10=0 if hppo10==0
+replace ppi_10=14 if hppo10==1
+replace ppi_10=0 if ppi_10==.
+
+//PPI Group Variable
+gen PPI_Group= ppi1+ ppi_2+ ppi_3+ ppi_4+ ppi_5+ ppi_6+ ppi_7+ ppi_8 + ppi_9+ ppi_10
+//Generating PPI score: Determing the povert datum line
+sum PPI_Group 
+//Generating PPI quintile variable
+gen PPI_index=1 if PPI_Group <21
+replace PPI_index=2 if PPI_Group >20 & PPI_Group<41
+replace PPI_index=3 if PPI_Group >40 & PPI_Group<61
+replace PPI_index=4 if PPI_Group >60 & PPI_Group<81
+replace PPI_index=5 if PPI_Group >80 & PPI_Group<101
+label define ppi_value 1 "PPI 1" 2 "PPI 2" 3 "PPI 3" 4 "PPI4" 5 "PPI5"
+label value PPI_index ppi_value
+//Analysing PPI Index
+tab PPI_index 
+
+
+//Proportion of households practicing any form of soil protection=28.2%
+tab gne01
+//methods of protection
+tab gne021
+tab gne022
+tab gne023
+
+//Proportion of households who faced a disaster and were able to employ an effective disaster-risk reduction or positive coping strategy
+tab c01
+tab c03
+
+
+//Proportion of households where one or more adults are earning an income=46.9%
+
+svy:tab eed01
+
+
+//Proportion households facing moderate or severe food insecurity according to the Food Insecurity Experience Scale Global Standard Scale (FIES-GSS)
+
+//% of households facing moderate or severe food insecurity according to the Food Insecurity Experience Scale Global Standard Scale
+**Household that were worried that would would not have enough food to eat because of a lack of money or other resources? 
+svy:tab  fies01
+**Household tha were unable to eat healthy and nutritious food because of a lack of money or other resources?
+svy: tab fies02
+**Household ate only a few kinds of food because of a lack of money or other resources?
+svy: tab fies03
+**Generating a variable for food insecurity
+replace fies1=0 if fies1==88
+replace fies2=0 if fies2==88
+replace fies3=0 if fies3==88
+replace fies4=0 if fies4==88
+replace fies5=0 if fies5==88
+replace fies6=0 if fies6==88
+replace fies7=0 if fies7==88
+gen food_insec= fies4+ fies5+ fies6+ fies7+ fies8
+gen mod_sev_food = 1 if food_insec >0
+replace mod_sev_food=0 if mod_sev_food==.
+//Food insecurity by 
+tab mod_sev_food
+
+
+//MCHN
+
+//Proportion of HH with children aged 0 - 23=27.0%
+tab wds00a
+//Proportion of HH with children aged 0 – 59=72.4%
+gen under5_child= hdm07_0_5_f +hdm07_0_5_m
+tab under5_child
+
+//Proportion of pregnant women and mothers of children aged 0-23 with knowledge of at least two danger signs of pregnancy =81.7%
+gen danger_sign_child = wds011+ wds012+ wds013+ wds014+ wds015+ wds016+ wds017 + wds018+ wds01
+//if greater than 1
+tab danger_sign_child
+
+//Proportion of pregnant women and mothers of children aged 0-23 with knowledge of three or more post-partum danger signs =33.1%
+gen postpartum = wds021+ wds022+ wds023+ wds024+ wds025+ wds026+ wds027+ wds028+ wds029
+tab postpartum
+
+//Proportion of pregnant women and mothers of children aged 0-23 with knowledge of three or more neonatal danger signs =40.4%
+gen neonatal = true1+ true2+ true3+ true4+ true5+ true6+ true7+ true8+ true9+true10+ true11+ true12+ true13
+tab neonatal
+
+//Proportion of mothers who report that they had four or more ANC visits during pregnancy for youngest child=85.1%
+tab wpc03, nolabel
+
+//Percent of mothers of children aged 0–23 months whose last birth was attended by a skilled birth attendant
+gen assisted_birth= wbe021+ wbe022+ wbe023+ wbe024
+tab assisted_birth
+
+//Proportion of mothers of children aged 0–23 months who received at least 2 post-natal visit from health care worker during the first week after birth=(86/115)=74.8%
+gen wpn01_n = wpn01
+la var wpn01_n "After you gave birth did anyone check on you?"
+la define checked_on_u 1 " Yes, mother only" 2 "Yes, mother and child both" 3 "Yes, child only" 4 "No "
+la values wpn01_n checked_on_u
+
+gen first_check=wpn01 
+replace first_check=0 if first_check==1 | first_check==3 | first_check==4
+replace first_check=1 if first_check==2
+svy:tab first_check
+*Generating the second variable for mothers of children aged 0–23 months seen by qualified staff**
+gen second_check=1 if wpn03==1|wpn03==2|wpn03==3
+replace second_check=0 if wpn03==5
+svy:tab second_check
+**Generating a two postnatal visit variable by adding the two above nia
+gen two_postnatal_visits= first_check+second_check 
+**Calculating the proportion:Numerator mothers with two visits and denominator mothers of children 0-23 mths
+tab two_postnatal_visits
+
+//Proportion of children exclusively breastfed until 6 months of age
+**Prevalence of exclusive breastfeeding of children under six months of age**
+*% of children 0-5mths 
+svy:tab zbf01
+**Children under 6 months still breastfed**
+tab zbf02
+*Proportion of children under 6 months receiving early initiation of breastfeeding
+gen exbf= zbf03+ zbf04+ zbf06+ zbf08+ zbf09+ zbf10+ zbf11+ zbf12+ zbf13+ zbf15+ zbf18
+svy:tab exbf
+//Proportion of children aged 6 -23 months receiving continued breastfeeding(62/88)=70.5%
+
+**Genarate variable for children 6-23 months**
+gen child_6_23 = 1 if ni==1
+label var ni "Is there a child in the household aged 6-23 months?"
+
+//Proportion of children aged 6 to 23 receiving minimum dietary diversity=33.8%
+//Generating variable; we start with replacing the 88 opition (i dont know) with zero
+replace snu10=0 if snu10==2|snu10==88
+replace snu11=0 if snu11==2|snu11==88
+replace snu12=0 if snu12==2|snu12==88
+replace snu13=0 if snu13==2|snu13==88
+replace snu14=0 if snu14==2|snu14==88
+replace snu15=0 if snu15==2|snu15==88
+replace snu16=0 if snu16==2|snu16==88
+replace snu17=0 if snu17==2|snu17==88
+replace snu18=0 if snu18==2|snu18==88
+replace snu19=0 if snu19==2|snu19==88
+gen suff_diet_6_23 = snu10+ snu11+ snu12+ snu13+ snu14+ snu15+ snu16+ snu17+ snu18+ snu19
+//generating HDDS variable
+hist suff_diet_6_23, normal
+replace suff_diet_6_23=0 if suff_diet_6_23<4
+replace suff_diet_6_23=1 if suff_diet_6_23>0 &  suff_diet_6_23<.
+tab suff_diet_6_23
+
+
+//Proportion of households where all children under 5 years slept under a long-lasting insecticide-treated net (LLIN) the previous night
+tab hit01
+tab hit02
+
+
+//Prevalence of fever in children under 5 
+tab zma01
+
+//Proportion of children 0-59 months with fever who were appropriately treated(5/33)=15.2%
+//Generating appropriate treatment
+replace zma04=0 if zma04==2
+replace zma05=0 if zma05==2
+replace zma06=1 if zma06==2|zma06==3|zma06==4
+replace zma07=0 if zma07==2
+replace zma08=1 if zma08==5|zma08==7|zma08==9|zma08==11
+replace zma10=0 if zma10>1 & zma10<.
+replace zma01=0 if zma01==2
+gen fever_treat = zma01+ zma04+ zma05+ zma06+ zma07+ zma08+ zma10
+tab fever_treat
+
+//Prevalence of diarrhoea in children under 5 years of age
+tab zdi01
+
+//Proportion of children under 5 with diarrhoea who received correct management of diarrhoea(1/39)=2.6%
+replace zdi01=0 if zdi01==2
+replace zdi02=0 if zdi02==1|zdi02==2|zdi02==5|zdi02==88
+replace zdi02=1 if zdi02==3|zdi02==4
+replace zdi03=0 if zdi03 !=5 & zdi03<.
+replace zdi03=1 if zdi03==5
+replace zdi04=0 if zdi04==2|zdi04==3
+replace zdi05=0 if zdi05==2|zdi05==3|zdi05==88
+replace zdi06=0 if zdi06==2|zdi06==3|zdi06==88
+replace zdi07=0 if zdi07==2|zdi07==88
+*Generate variable for diarrhea treatment
+gen dia_treat = zdi02+ zdi03+ zdi04+ zdi05+ zdi06+ zdi07+ zdi081
+tab dia_treat
+//Proportion of children aged 0–6 months who received all three components of essential new-born care(6/115)=5.2%
+la var wic05 "WIC05. Did you ever breastfeed (name)?"
+la var wic06 "WIC06..How long after birth did you first put (name) to the breast"
+replace wic05=0 if wic05==2|wic05==88
+replace wic01=0 if wic01==2|wic01==88
+replace wic02=0 if wic02==2|wic02==88
+replace wic08=0 if wic08==1|wic08==88
+replace wic08=1 if wic08==2
+gen hours_n=hours
+replace hours_n=0 if wds00a==1 & hours !=1
+**Generate essential new born variable to be equal to 9
+gen ess_nb = wic01+ wic02+ wic031+ wic032+ wic041+ wic042+ wic043+ wic05+ wic08+hours_n
+tab ess_nb			
+//Proportion of children under 5 with presumed pneumonia who were taken to appropriate health provider(70/97)=72.2%
+**Generate a variable for pneumonia
+gen pneu = zar071+ zar072+ zar073+ zar074+ zar075+ zar076+ zar078
+**This should be greater tahn 0 to be considered
+tab pneu
+
+//Proportion of pregnant women who were offered and accepted counselling and testing for HIV during most recent pregnancy, and who received their test results
+* # women who were offered voluntary HIV testing, accepted an offer of testing, received their test results and received counselling during antenatal care for their most recent pregnancy: 93/115=80.9
+replace wpv01=0 if wpv01==2| wpv01==88
+replace wpv02=0 if wpv02==2| wpv02==88
+replace wpv03=0 if wpv03==2| wpv03==88
+replace wpv04=0 if wpv04==2| wpv04==88
+**Generating a variable
+gen recvdhiv = wpv01+ wpv02+ wpv03+ wpv04
+tab recvdhiv
+
+//Percentage of children under 5 fully immunised against vaccine-preventable disease **
+*Immunization
+tab dpt01a
+tab dpt01b
+tab dpt02
+replace dpt02=0 if dpt02<3
+replace dpt02=1 if dpt02==3
+tab dpt03
+la value dpt04 yes_no
+tab dpt04
+tab dpt04a
+replace dpt04a=0 if dpt04a<3
+replace dpt04a=1 if dpt04a==3
+la value dpt05 breathe
+tab dpt05
+gen DPT3_immu=1 if dpt02==1 | dpt04a==1
+tab DPT3_immu
+
+*with 3 DPT vaccines=
+tab dpt03
+tab dpt05
+gen measles=1 if dpt03==1 | dpt05==1
+tab measles
+
+gen full_vac =measles+DPT3_immu
+**Thus 192/266=72.2%
+tab full_vac
+
+//Proportion of households where children's ideas are listened to and acted on where appropriate
+tab zsa05
+tab zsa07
+
+//Proportion of adolescents who report high levels of participation in children’s groups
+total zsa45
+total hdm07_6_11_f
+total hdm07_12_18_f
+total hdm07_6_11_m
+total hdm07_12_18_m
+
+//Self efficacy
+replace zsa21=0 if zsa21!=1
+replace zsa21=5 if zsa21==1
+replace zsa22=0 if zsa22!=1
+replace zsa22=5 if zsa22==1
+replace zsa23=0 if zsa23!=1
+replace zsa23=5 if zsa23==1
+replace zsa24=0 if zsa24!=1
+replace zsa24=5 if zsa24==1
+replace zsa25=0 if zsa25!=1
+replace zsa25=5 if zsa25==1
+replace zsa26=0 if zsa26!=1
+replace zsa26=5 if zsa26==1
+replace zsa27=0 if zsa27!=1
+replace zsa27=5 if zsa27==1
+replace zsa28=0 if zsa28!=1
+replace zsa28=5 if zsa28==1
+replace zsa29=0 if zsa29!=1
+replace zsa29=5 if zsa29==1
+replace zsa30=0 if zsa30!=1
+replace zsa30=5 if zsa30==1
+replace zsa31=0 if zsa31!=1
+replace zsa31=5 if zsa31==1
+replace zsa32=0 if zsa32!=1
+replace zsa32=5 if zsa32==1
+replace zsa33=0 if zsa33!=1
+replace zsa33=5 if zsa33==1
+replace zsa34=0 if zsa34!=1
+replace zsa34=5 if zsa34==1
+replace zsa35=0 if zsa35!=1
+replace zsa35=5 if zsa35==1
+replace zsa36=0 if zsa36!=1
+replace zsa36=5 if zsa36==1
+replace zsa37=0 if zsa37!=1
+replace zsa37=5 if zsa37==1
+replace zsa38=0 if zsa38!=1
+replace zsa38=5 if zsa38==1
+gen self_eff = (zsa21+ zsa22+ zsa23+ zsa24+ zsa25+ zsa26+ zsa27+ zsa28+ zsa29+ zsa30+ zsa31+ zsa32+ zsa33+ zsa34+ zsa35+ zsa36+ zsa37+ zsa38)/18
+
+
+
+//Traditional Practices
+tab htp11
+tab htp12
+tab htp13
+tab htp14
+tab htp15
+tab htp16
+tab htp3
+tab htp41
+tab htp3
+tab htp41
+tab htp42
+tab htp43
+tab htp44
+tab htp45
+
+
+//GESI
+//Percent of households who report support for gender equitable attitudes 
+//The GEM Scale is trichotomized into 25-36 is "high", 13–24 is "moderate" and 0–12 is "low" support for equitable gender norms. 
+gen GEM_scale= zsa19a+ zsa19b+ zsa19c+ zsa19d+ zsa19e+ zsa19f+ zsa19g+ zsa19h+ zsa19i+ zsa19j
+replace GEM_scale=1 if GEM_scale==10
+replace GEM_scale=2 if GEM_scale>10 & GEM_scale <21
+replace GEM_scale=3 if GEM_scale>20 & GEM_scale<.
+//Generating high support for gender equitable 
+replace GEM_scale =0 if GEM_scale<3
+replace GEM_scale =1 if GEM_scale==3
+//Analysing by gender of respondent
+tab GEM_scale
+//Analysing by AP
+svy:tab All_APs GEM_scale
+
+
+//Proportion of child protection service users who report increased responsiveness of child protection service providers towards communities
+replace zsa11=0 if zsa11 !=1
+replace zsa12=0 if zsa12 !=1
+replace zsa13=0 if zsa13 !=1
+replace zsa14=0 if zsa14 !=1
+replace zsa15=0 if zsa15 !=1
+replace zsa16=0 if zsa16 !=1
+gen child_p_ser = zsa11+ zsa12+ zsa13+ zsa14+ zsa15+ zsa16
+tab child_p_ser
+
+//Proportion of parents or caregivers who believe that physical punishment is necessary to bring up a child properly
+tab zsa17
+
+//Proportion of adults who think a husband is justified in hitting or beating his wife under certain circumstances
+replace zsa18a=0 if zsa18a==2
+replace zsa18b=0 if zsa18b==2
+replace zsa18c=0 if zsa18c==2
+replace zsa18e=0 if zsa18e==2
+replace zsa18f=0 if zsa18f==2
+gen hitting_wife = zsa18a + zsa18b + zsa18c + zsa18e + zsa18f 
+tab hitting_wife
+
+//Proportion of parents and caregivers who promote learning and reading
+replace dm05=0 if dm05 !=1
+replace dm06=0 if dm06 !=1
+replace dm07=0 if dm07 !=1
+replace dm08=0 if dm08 !=1
+gen reading = dm05+ dm06+ dm07+ dm08
+tab reading
+
+//Demographics
+//Determing the average number of people in each household in treatment(1) and in control(0)
+sum hdo0 
+//Distribution of number of people in HHs//
+hist hdo0, normal
+//Determing the proportion household head respondents and gender 
+svy: tab hh_head 
+svy: tab hh_head gender
+//Proportion of the gender of the respondents
+svy: tab gender 
+//Average age of respondents
+sum age 
+//Education level of respondents
+svy: tab edu_level_res 
+//Proportion of marital staus of respondents
+svy: tab maristatus 
+
+************END OF FILE***********************************************
+
+
+
+
+
